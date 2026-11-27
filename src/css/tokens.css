@@ -13,18 +13,39 @@
 @font-face { font-family: "Bon Vivant"; src: url("../assets/font/bont_vivant/bon-vivant-regular.ttf") format("truetype"); font-display: swap; }
 
 :root {
+  /* ---------- Sobre Córdoba · carrusel «Del blog» ---------- */
+  --reads-pad: 200px;              /* espacio del texto de arriba al bloque (escritorio); el de abajo es el mismo */
+  --reads-pad-bottom: var(--reads-pad); /* espacio debajo del bloque, hasta «Más sobre Viento 10»: igual que el de arriba */
+  --reads-pad-bottom-mobile: var(--reads-pad-mobile); /* ídem en móvil */
+  --reads-pad-mobile: 100px;       /* ídem en móvil */
+  --reads-head-gap: 80px;          /* de «Ver todos los artículos» a las tarjetas */
+  --reads-card: 400px;             /* ancho de cada tarjeta (escritorio y tableta) */
+  --reads-card-mobile: 72vw;       /* móvil: ancho de cada tarjeta (se asoman las de los lados) */
+  --reads-gap: 0px;                /* separación entre tarjetas (las pequeñas ya dejan aire al encogerse) */
+  --reads-side-scale: .82;         /* tamaño de las tarjetas de los lados respecto a la del centro */
+  --reads-side-opacity: .75;       /* opacidad de las tarjetas de los lados */
+  --reads-shadow: 0 10px 30px rgba(64, 66, 25, .12); /* sombra de la tarjeta del centro */
+  --reads-nav-gap: 50px;           /* de las tarjetas a las flechas */
+  --reads-btn: 56px;               /* tamaño de los botones redondos de las flechas (los de los pases miden 94px) */
+  --reads-btn-opacity: .08;        /* fondo verde de esos botones, casi transparente */
+  --reads-btn-opacity-hover: .16;  /* ídem al pasar el ratón */
+  --reads-time: .7s;               /* duración del paso de una tarjeta a otra */
   /* ---------- Blog ---------- */
   --blog-gap-x: 40px;              /* separación entre tarjetas (en horizontal y en vertical) */
-  --blog-card-bg: var(--c-cream);  /* fondo de cada tarjeta y de la pestaña de la flecha */
-  --blog-pad: 32px;                /* relleno interior de la tarjeta (y posición de la pestaña) */
-  --blog-tab: 56px;                /* tamaño de la pestaña con la flecha */
+  --blog-card-text: var(--c-olive-dark); /* texto de las tarjetas, verde oscuro */
+  --post-frame: 20px;              /* tarjetas de post: margen alrededor de la foto */
+  --post-title-gap: 28px;          /* tarjetas de post: de la foto al título */
+  --blog-card-bg: var(--c-cream);  /* fondo de cada tarjeta: crema #f5f5ed, el de Testimonios */
+  --blog-pad: 32px;                /* relleno interior de la tarjeta */
   --blog-img-ratio: 3 / 2;         /* proporción de la foto de cada tarjeta */
   --blog-zoom: 1.04;               /* acercamiento de la foto al pasar el ratón */
-  --blog-arrow-time: .3s;          /* desplazamiento de la flecha al pasar el ratón */
   --blog-zoom-time: .8s;           /* duración de ese acercamiento */
   --fs-blog-title: 1.75rem;        /* 28px · título del artículo en la tarjeta */
   --fs-blog-title-mobile: 1.5rem;  /* 24px · ídem en móvil */
   --guide-top: 12.5rem;            /* 200px · escritorio: espacio de la cabecera al antetítulo en Sobre Córdoba, Contacto, Legal y Blog (antes 300px) */
+  --footer-cta-gap: 40px;          /* pie: espacio entre el lema y el botón «Reserva tu estancia» */
+  --footer-legal-dot-gap: 24px;    /* pie: espacio entre el punto medio y el enlace siguiente */
+  --blog-intro-gap: 80px;          /* página Blog: espacio del titular a las tarjetas (todas las pantallas) */
   --blog-title-max: 665px;         /* ancho máximo del titular de entrada (como la columna de lectura) */
   --blog-lines: 4;                 /* líneas visibles del resumen */
 
@@ -82,7 +103,7 @@
   --text-side-tablet: 16.4vw;                  /* tableta en vertical: margen de los bloques de texto (margen + 1 columna + medianil de la retícula de 8 columnas; 126px a 768) */
   --edge:       clamp(20px, 3vw, 42px);          /* distancia de la cabecera (idioma, Reservar/Menú) al borde de la pantalla */
   --gutter-sm:  calc(var(--edge) + var(--page-side)); /* margen lateral pequeño, centrado en pantallas grandes */
-  --radius:     4px;
+  --radius:     8px;
 
   --ease: cubic-bezier(.25, .6, .3, 1);
 
