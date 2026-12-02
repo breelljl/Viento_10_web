@@ -750,7 +750,7 @@ function arrowCursor(box, go) {
   const imgs = [...menu.querySelectorAll('.menu__img')];
   const show = (page) => imgs.forEach((img) => img.classList.toggle('is-active', img.dataset.for === page));
   menu.querySelectorAll('.menu__nav a').forEach((link) => {
-    const page = link.getAttribute('href');
+    const page = link.getAttribute('href').split('/').pop().split('#')[0];   // solo el nombre del archivo (en /en/ los enlaces llevan ../)
     link.addEventListener('mouseenter', () => show(page));
     link.addEventListener('focus', () => show(page));
   });

@@ -2720,3 +2720,36 @@ sup { font-size: .65em; line-height: 0; vertical-align: .55em; }
 .post-card__title { text-wrap: balance; }
 .post-card__text { -webkit-line-clamp: var(--blog-lines); display: -webkit-box; }   /* el resumen, bajo el título */
 .guide__intro.contact__intro.blog__intro { padding-bottom: var(--blog-intro-gap); }   /* página Blog: del titular a las tarjetas */
+
+/* ==========================================================================
+   ARTÍCULO DEL BLOG · plantilla: entrada, foto principal, columna de lectura y «Sigue leyendo»
+   ========================================================================== */
+.guide__intro.contact__intro.article__intro { padding-bottom: var(--article-intro-gap); }
+.article__intro .contact__title { max-width: var(--blog-title-max); margin-inline: auto; text-wrap: balance; }
+.article__hero { max-width: var(--article-hero-max); margin: 0 auto; padding: 0 var(--edge); }
+.article__hero img { display: block; width: 100%; border-radius: var(--radius); }
+.article__body { max-width: 665px; margin: var(--article-hero-gap) auto 0; padding: 0 var(--edge); box-sizing: content-box; }   /* columna de lectura, como Legal */
+.article__body p { margin: 0; font-size: 1rem; line-height: var(--lh-body); text-wrap: pretty; }
+.article__body p + p, .article__body * + p { margin-top: 24px; }
+.article__subtitle { margin: var(--article-section-gap) 0 0; font-family: var(--f-serif); font-weight: 400; font-size: var(--fs-ladillo); line-height: 1.2; text-transform: uppercase; color: var(--c-olive-dark); }   /* como los ladillos de la web (.care__title): Canela en mayúsculas */
+.article__subtitle + * { margin-top: 24px !important; }
+.article__quote { margin: 40px 0; font-family: var(--f-serif); font-weight: 300; font-size: var(--fs-entradilla); line-height: 1.3; color: var(--c-olive-dark); }
+.article__pair { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: start; }
+.article__pair img, .article__fig img { display: block; width: 100%; height: auto; border-radius: var(--radius); }
+.article__fig { margin: 0; }
+.article__pair + p, .article__fig + p { margin-top: 24px; }
+.article__points { margin: 24px 0 0; padding-left: 1.1em; font-weight: 500; line-height: 1.8; }
+.article__credits { margin-top: 60px !important; font-size: var(--fs-caption) !important; opacity: .7; }
+.article__back { margin-top: 60px; }
+.article__more { padding: var(--article-more-pad) 0 0; text-align: center; }
+.article__more .reads__heading { margin-bottom: 60px; }
+.article__more .blog__list { text-align: left; }
+@media (max-width: 767px) {
+  .article__body p { font-size: var(--fs-body-tablet); }
+  .article__pair { grid-template-columns: 1fr; }
+  .article__more { padding-top: var(--article-more-pad-mobile); }
+}
+@media (min-width: 768px) and (max-width: 1199px) {
+  .article__body, .article__hero { max-width: none; padding-left: var(--text-side-tablet); padding-right: var(--text-side-tablet); }
+  .article__body p { font-size: var(--fs-body-tablet); }
+}
