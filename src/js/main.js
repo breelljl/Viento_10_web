@@ -43,14 +43,28 @@
 
   toggle.addEventListener('click', () => setOpen(list.hidden));
 
+  // Cambio de idioma: lleva a la misma página en el otro idioma.
+  // Las páginas en inglés viven en /en/. Mientras una página no tenga versión inglesa, se abre la Home en inglés.
+  const PAGES = { 'index.html': 'index.html' };   // español → inglés (se amplía al traducir cada página)
+  const goTo = (code) => {
+    const inEn = /\/en\//.test(location.pathname);
+    const file = location.pathname.split('/').pop() || 'index.html';
+    if (code === 'en' && !inEn) location.href = 'en/' + (PAGES[file] || 'index.html') + location.hash;
+    if (code === 'es' && inEn) {
+      const es = Object.keys(PAGES).find((k) => PAGES[k] === file) || 'index.html';
+      location.href = '../' + es + location.hash;
+    }
+  };
+
   list.addEventListener('click', (e) => {
     const option = e.target.closest('button');
     if (!option) return;
     list.querySelectorAll('button').forEach((b) => b.removeAttribute('aria-current'));
     option.setAttribute('aria-current', 'true');
-    current.textContent = option.lang.toUpperCase(); // abreviado: ES, EN, FR, DE
+    current.textContent = option.lang.toUpperCase(); // abreviado: ES, EN
     setOpen(false);
     sync(option.lang);
+    goTo(option.lang);
   });
 
   // Idioma dentro del menú (móvil): mismas opciones, siempre a la vista
@@ -63,7 +77,7 @@
   };
   if (menuLang) menuLang.addEventListener('click', (e) => {
     const option = e.target.closest('button');
-    if (option) sync(option.lang);
+    if (option) { sync(option.lang); goTo(option.lang); }
   });
 
   document.addEventListener('click', (e) => {
@@ -243,7 +257,7 @@
     // Detalles: se funden y cambian a mitad del movimiento
     details.classList.add('is-hidden');
     setTimeout(() => {
-      details.textContent = to.dataset.details;
+      details.innerHTML = to.dataset.details;
       placeDetails(); // se recoloca mientras está invisible
       details.classList.remove('is-hidden');
     }, MOVE / 2);
@@ -617,7 +631,7 @@ function arrowCursor(box, go) {
     const card = btn.closest('.room-card');
     photos = btn.dataset.gallery.split(',');
     name.textContent = card.querySelector('.room-card__name').textContent;
-    details.textContent = card.querySelector('.room-card__details').textContent;
+    details.innerHTML = card.querySelector('.room-card__details').innerHTML;
     thumbs.innerHTML = '';
     photos.forEach((src, i) => {
       const t = document.createElement('button');
@@ -736,7 +750,7 @@ function arrowCursor(box, go) {
   const imgs = [...menu.querySelectorAll('.menu__img')];
   const show = (page) => imgs.forEach((img) => img.classList.toggle('is-active', img.dataset.for === page));
   menu.querySelectorAll('.menu__nav a').forEach((link) => {
-    const page = link.getAttribute('href');
+    const page = link.getAttribute('href').split('/').pop().split('#')[0];   // solo el nombre del archivo (en /en/ los enlaces llevan ../)
     link.addEventListener('mouseenter', () => show(page));
     link.addEventListener('focus', () => show(page));
   });
@@ -854,9 +868,10 @@ function arrowCursor(box, go) {
   const bar = document.getElementById('booking');
   if (!bar) return;
   const $ = (name) => bar.querySelector(`[data-booking="${name}"]`);
-  const MONTHS = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
-  const SHORT = ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic'];
-  const WEEK = ['LUN', 'MAR', 'MIÉ', 'JUE', 'VIE', 'SÁB', 'DOM'];
+  const EN = document.documentElement.lang === 'en';
+  const MONTHS = EN ? ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'] : ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+  const SHORT = EN ? ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'] : ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic'];
+  const WEEK = EN ? ['MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT', 'SUN'] : ['LUN', 'MAR', 'MIÉ', 'JUE', 'VIE', 'SÁB', 'DOM'];
   const day0 = (d) => new Date(d.getFullYear(), d.getMonth(), d.getDate());
   const today = day0(new Date());
   const addDays = (d, n) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n);
@@ -871,7 +886,9 @@ function arrowCursor(box, go) {
     $('in').textContent = fmt(checkIn);
     $('out').textContent = fmt(checkOut);
     const a = guests.adults, k = guests.kids;
-    $('guests').textContent = `${a} ${a === 1 ? 'Adulto' : 'Adultos'}, ${k} ${k === 1 ? 'Niño' : 'Niños'}`;
+    $('guests').textContent = EN
+      ? `${a} ${a === 1 ? 'Adult' : 'Adults'}, ${k} ${k === 1 ? 'Child' : 'Children'}`
+      : `${a} ${a === 1 ? 'Adulto' : 'Adultos'}, ${k} ${k === 1 ? 'Niño' : 'Niños'}`;
   };
 
   const renderCalendar = () => {
@@ -948,7 +965,6 @@ function arrowCursor(box, go) {
     guests[k] = Math.min(LIMITS[k][1], Math.max(LIMITS[k][0], guests[k] + Number(n)));
     renderGuests();
   }));
-  bar.querySelector('.booking__confirm').addEventListener('click', close);
 
   renderCalendar();
   renderGuests();
@@ -1009,4 +1025,75 @@ function arrowCursor(box, go) {
   };
   window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
   update();
+})();
+
+// ---------- Sobre Córdoba: carrusel «Del blog» (infinito; la tarjeta activa siempre en el centro) ----------
+// Se hacen dos copias de las tarjetas, una a cada lado. Al salir del grupo del medio,
+// el carrusel salta sin animación a la tarjeta equivalente del medio y el bucle no se nota.
+(() => {
+  const box = document.querySelector('.reads');
+  if (!box) return;
+  const view = box.querySelector('.reads__viewport');
+  const track = box.querySelector('.reads__track');
+  const originals = [...track.children];
+  const n = originals.length;
+  const copy = () => originals.map((c) => {
+    const k = c.cloneNode(true);
+    k.classList.remove('is-active');
+    k.setAttribute('aria-hidden', 'true');
+    k.tabIndex = -1;
+    return k;
+  });
+  track.prepend(...copy());
+  track.append(...copy());
+  const cards = [...track.children];
+  let current = n;   // la primera tarjeta del grupo del medio
+
+  function place() {
+    const c = cards[current];
+    track.style.transform = `translateX(${view.clientWidth / 2 - (c.offsetLeft + c.offsetWidth / 2)}px)`;
+    cards.forEach((card, i) => card.classList.toggle('is-active', i === current));
+  }
+  function placeNow() {   // sin animación: al cargar, al cambiar el tamaño y en el salto del bucle
+    track.style.transition = 'none';
+    cards.forEach((c) => { c.style.transition = 'none'; });
+    place();
+    void track.offsetWidth;
+    cards.forEach((c) => getComputedStyle(c).transform);   // fija el nuevo tamaño de cada tarjeta antes de devolver la animación
+    requestAnimationFrame(() => {
+      track.style.transition = '';
+      cards.forEach((c) => { c.style.transition = ''; });
+    });
+  }
+  // Si se pulsa muy seguido, la animación se corta y no llega a saltar: se recoloca antes de moverse
+  function go(i) {
+    const step = i - current;
+    if (current < n || current >= 2 * n) { current = ((current % n) + n) % n + n; placeNow(); }
+    current += step;
+    requestAnimationFrame(place);
+  }
+
+  track.addEventListener('transitionend', (e) => {
+    if (e.target !== track) return;
+    if (current < n || current >= 2 * n) { current = ((current % n) + n) % n + n; placeNow(); }
+  });
+
+  box.querySelectorAll('.reads__nav [data-dir]').forEach((b) =>
+    b.addEventListener('click', () => go(current + Number(b.dataset.dir))));
+  // Una tarjeta de los lados no abre el artículo: primero se centra
+  cards.forEach((card, i) => card.addEventListener('click', (e) => {
+    if (i !== current) { e.preventDefault(); go(i); }
+  }));
+  // Deslizar con el dedo en móvil y tableta
+  let startX = null;
+  view.addEventListener('touchstart', (e) => { startX = e.touches[0].clientX; }, { passive: true });
+  view.addEventListener('touchend', (e) => {
+    if (startX === null) return;
+    const dx = e.changedTouches[0].clientX - startX;
+    if (Math.abs(dx) > 40) go(current + (dx < 0 ? 1 : -1));
+    startX = null;
+  });
+  window.addEventListener('resize', placeNow);
+  window.addEventListener('load', placeNow);
+  placeNow();
 })();
