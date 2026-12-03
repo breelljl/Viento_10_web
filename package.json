@@ -1,18 +1,13 @@
 {
-  "name": "mi-web",
+  "name": "viento10",
   "version": "1.0.0",
-  "description": "A web application project.",
-  "main": "src/index.html",
+  "description": "Prototipo web del Hotel Viento 10 (Córdoba): HTML, CSS y JS sin framework.",
   "scripts": {
-    "start": "live-server src",
-    "build": "echo 'Build step not defined'",
-    "test": "echo 'Test step not defined'"
+    "start": "live-server src"
   },
-  "keywords": [],
-  "author": "Your Name",
-  "license": "MIT",
   "dependencies": {},
   "devDependencies": {
     "live-server": "^1.2.1"
-  }
+  },
+  "private": true
 }

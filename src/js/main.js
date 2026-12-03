@@ -27,7 +27,7 @@
 })();
 
 // ---------- Selector de idioma ----------
-// Solo cambia la etiqueta visible; las traducciones están pendientes.
+// Desplegable ES/EN de la cabecera y botones ES/EN del menú móvil.
 (function () {
   const lang = document.getElementById('lang');
   if (!lang) return;
@@ -391,7 +391,7 @@ function arrowCursor(box, go) {
 // mitad vuelve al inicio sin que se note. Velocidad: --strip-time (lo que tarda media pista).
 // Se hace con JS y no con animación CSS porque Safari, con una pista tan ancha, dejaba
 // huecos en blanco o daba tirones al hacer scroll.
-// Sirve para todos los carruseles .strip (Home, El hotel, Sobre Córdoba).
+// Sirve para todos los carruseles .strip (Home y El hotel).
 (function () {
   const time = (parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--strip-time')) || 120) * 1000;
   const strips = [...document.querySelectorAll('.strip')].map((strip) => {

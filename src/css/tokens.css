@@ -15,47 +15,26 @@
 :root {
   /* ---------- Sobre Córdoba · carrusel «Del blog» ---------- */
   --reads-pad: 200px;              /* espacio del texto de arriba al bloque (escritorio); el de abajo es el mismo */
-  --reads-pad-bottom: var(--reads-pad); /* espacio debajo del bloque, hasta «Más sobre Viento 10»: igual que el de arriba */
-  --reads-pad-bottom-mobile: var(--reads-pad-mobile); /* ídem en móvil */
   --reads-pad-mobile: 100px;       /* ídem en móvil */
-  --reads-head-gap: 80px;          /* de «Ver todos los artículos» a las tarjetas */
-  --reads-card: 400px;             /* ancho de cada tarjeta (escritorio y tableta) */
-  --reads-card-mobile: 72vw;       /* móvil: ancho de cada tarjeta (se asoman las de los lados) */
-  --reads-gap: 0px;                /* separación entre tarjetas (las pequeñas ya dejan aire al encogerse) */
-  --reads-side-scale: .82;         /* tamaño de las tarjetas de los lados respecto a la del centro */
   --reads-side-opacity: .75;       /* opacidad de las tarjetas de los lados */
   --reads-shadow: 0 10px 30px rgba(64, 66, 25, .12); /* sombra de la tarjeta del centro */
-  --reads-nav-gap: 50px;           /* de las tarjetas a las flechas */
   --reads-btn: 56px;               /* tamaño de los botones redondos de las flechas (los de los pases miden 94px) */
   --reads-btn-opacity: .08;        /* fondo verde de esos botones, casi transparente */
   --reads-btn-opacity-hover: .16;  /* ídem al pasar el ratón */
   --reads-time: .7s;               /* duración del paso de una tarjeta a otra */
   /* ---------- Blog ---------- */
   --blog-gap-x: 40px;              /* separación entre tarjetas (en horizontal y en vertical) */
-  --blog-card-text: var(--c-olive-dark); /* texto de las tarjetas, verde oscuro */
   --post-frame: 20px;              /* tarjetas de post: margen alrededor de la foto */
   --post-title-gap: 28px;          /* tarjetas de post: de la foto al título */
-  --blog-card-bg: var(--c-cream);  /* fondo de cada tarjeta: crema #f5f5ed, el de Testimonios */
-  --blog-pad: 32px;                /* relleno interior de la tarjeta */
-  --blog-img-ratio: 3 / 2;         /* proporción de la foto de cada tarjeta */
   --blog-zoom: 1.04;               /* acercamiento de la foto al pasar el ratón */
   --blog-zoom-time: .8s;           /* duración de ese acercamiento */
   --fs-blog-title: 1.75rem;        /* 28px · título del artículo en la tarjeta */
   --fs-blog-title-mobile: 1.5rem;  /* 24px · ídem en móvil */
-  --guide-top: 12.5rem;            /* 200px · escritorio: espacio de la cabecera al antetítulo en Sobre Córdoba, Contacto, Legal y Blog (antes 300px) */
-  --footer-cta-gap: 40px;          /* pie: espacio entre el lema y el botón «Reserva tu estancia» */
-  --article-intro-gap: 80px;       /* artículo: del titular a la foto principal */
-  --article-hero-max: 1000px;      /* artículo: ancho máximo de la foto principal */
-  --article-hero-gap: 80px;        /* artículo: de la foto principal al texto */
-  --article-section-gap: 80px;     /* artículo: espacio antes de cada ladillo */
-  --article-more-pad: 200px;       /* artículo: espacio antes de «Sigue leyendo» (escritorio) */
-  --article-more-pad-mobile: 100px; /* ídem en móvil */
-  --blog-intro-gap: 80px;          /* página Blog: espacio del titular a las tarjetas (todas las pantallas) */
   --blog-title-max: 665px;         /* ancho máximo del titular de entrada (como la columna de lectura) */
   --blog-lines: 4;                 /* líneas visibles del resumen */
 
   /* Color */
-  --c-olive-dark: #404219;   /* el más oscuro: texto principal, botón Reservar, menú, carga y galería (antes #40421a) */
+  --c-olive-dark: #404219;   /* el más oscuro: texto principal, botón Reservar, menú, carga y galería */
   --c-green-800:  #545621;   /* green-800 (Figma): footer, botones, enlaces, script */
   --c-cream:      #f5f5ed;   /* fondo testimonios */
   --c-white:      #ffffff;
@@ -66,9 +45,7 @@
   --c-menu-btn-bg: rgba(245, 245, 237, .12); /* botón Menú/Cerrar: velo crema al 12% sobre el verde del contenedor (el color que salía al tocarlo) */
   --c-menu-btn-text: var(--c-on-dark); /* botón Menú/Cerrar: texto, crema como Reservar */
   --c-loader-mark: var(--c-on-dark); /* símbolo y texto de la pantalla de carga */
-  --booking-h: 70px;         /* alto de la barra de reserva fija */
   --booking-hide: .6s;       /* bajada y subida de la barra al llegar o salir del footer */
-  --booking-panel-gap: 40px; /* separación entre la barra y los desplegables (calendario y huéspedes) */
   --c-ph:         #e8e6da;   /* fondo de imágenes pendientes */
 
   /* Tipografía */
@@ -77,7 +54,6 @@
   --f-script: "Bon Vivant", "Brush Script MT", cursive;
 
   --fs-display: clamp(2.4rem, 5.6vw, 4rem);     /* Bienvenidos (script) */
-  --fs-more:    clamp(1.5rem, 2.78vw, 2.5rem); /* texto de «Más sobre Viento 10»: 40px a 1440, baja hasta 24px en móvil */
   --fs-lead:    clamp(1.5rem, 2.5vw, 2.25rem); /* párrafos destacados (intros de página, «Más sobre Viento 10», ruta): 36px (Figma: 40px) */
   --fs-page-title: 3.5rem;                       /* 56px · titular del hero de las páginas interiores (Figma: 64px) */
   --fs-entradilla: 1.75rem;                      /* 28px (Figma: 32px) · Entradilla_h3: opiniones, entradilla de cuidado (Habitaciones), cita del fundador (El hotel) y entradilla de Sobre Córdoba */
@@ -89,7 +65,6 @@
   --fs-eyebrow: .875rem;                         /* 14px · antetítulos y frases de abajo del hero (mismo tamaño en todas partes) */
   --fs-meta:    13px;                            /* teléfono e idiomas (13pt en Figma) */
 
-  /* Espaciado y layout */
   /* Pantallas grandes: a partir de --page-max el contenido es un lienzo centrado; lo que sobra se reparte a los lados */
   --page-max:   1440px;                          /* ancho del Figma: por encima, el contenido deja de crecer */
   --u:          min(1vw, var(--page-max) / 100); /* «vw de diseño»: igual que 1vw, pero se para en 14,4px */
@@ -97,14 +72,9 @@
   --page-spread: calc(var(--page-side) * .5); /* Experiencia y Opiniones: cuánto se separan a lo ancho titular y texto en pantallas grandes (0 = juntos como en el Figma, 1 = hasta el borde) */
   --gutter:     calc(clamp(20px, 10.8vw, 156px) + var(--page-side)); /* margen lateral de 156px a 1440, centrado en pantallas grandes */
   --footer-side-tablet: 40px;                  /* tableta: margen lateral del pie de página */
-  --pair-top-tablet: 80px;                     /* tableta en vertical (Vivir): aire encima de cada pareja de fotos (escritorio 150px) */
-  --pair-bottom-tablet: 120px;                 /* tableta en vertical (Vivir): aire debajo de cada pareja de fotos (escritorio 280px) */
-  --slider-count-top-tablet: 220px;            /* tableta: distancia del contador del pase (Vivir) al borde superior de la foto */
   --slider-btn-opacity: .3;                    /* botón redondo de flecha de los pases: opacidad del fondo (0 = transparente, 1 = opaco; Figma .45) */
-  --slider-btn-opacity-hover: .5;              /* el mismo botón con el ratón encima de la foto (antes .65) */
+  --slider-btn-opacity-hover: .5;              /* el mismo botón con el ratón encima de la foto */
   --rooms-count-top: 120px;                    /* distancia del contador al borde superior de la foto: pase de habitaciones (todas las versiones) y pase de Vivir (escritorio) */
-  --guide-top-tablet: 191px;                   /* tableta en vertical (Sobre Córdoba): del borde de arriba al antetítulo; deja 120px bajo el logo (que acaba a 71px) */
-  --guide-lead-max-tablet: 600px;              /* tableta en vertical (Sobre Córdoba): ancho de la entradilla, más ancha que la foto (como los textos centrados) */
   --text-side-tablet: 16.4vw;                  /* tableta en vertical: margen de los bloques de texto (margen + 1 columna + medianil de la retícula de 8 columnas; 126px a 768) */
   --edge:       clamp(20px, 3vw, 42px);          /* distancia de la cabecera (idioma, Reservar/Menú) al borde de la pantalla */
   --gutter-sm:  calc(var(--edge) + var(--page-side)); /* margen lateral pequeño, centrado en pantallas grandes */
@@ -117,20 +87,14 @@
   --reveal-distance: 40px;  /* cuánto sube el elemento mientras aparece */
 
   /* Pase de habitaciones */
-  
+
   --rooms-text-fade: 0.6;   /* el texto de entrada desaparece al llevar este % tapado por el pase */
-  --rooms-text-up: 12vh;     /* texto de entrada de Habitaciones (Home): sube la mitad de este valor sobre el centro (12vh → 6% del alto de pantalla) */
-  --rooms-cta-bottom: 70px;  /* distancia del enlace «Nuestras habitaciones» al borde inferior de la foto (el contador lo sigue); antes 110px */
   --rooms-fade: 3.5s;        /* fundido entre fotos */
   --rooms-autoplay: 5s;      /* tiempo que se ve cada habitación */
-  --vivir-script-top: 0rem;   /* Vivir Viento 10 · espacio extra sobre «Luz de mañana…» (la sección del desayuno ya deja 240px) */
-  --vivir-script-gap: 2.375rem; /* Vivir Viento 10 · espacio entre «Luz de mañana…» y el pase de fotos: 38px de relleno = 40px visibles (la línea de texto suma 2px) */
-  --slider-after: 13.75rem;  /* Vivir Viento 10 · espacio bajo el pase de fotos hasta el hammam (220px) */
   --slider-fade: 1.5s;       /* Vivir Viento 10 · pase de fotos: fundido entre fotos */
   --slider-autoplay: 5s;     /* Vivir Viento 10 · pase de fotos: tiempo que se ve cada foto (lo marca la línea del contador) */
   --slider-cursor-fade: .3s; /* Vivir Viento 10 · flecha-cursor: lo que tarda en aparecer, desaparecer y girarse */
   --rooms-text-move: 2.2s;     /* deslizamiento de la cinta de nombres */
-  --rooms-names-gap: clamp(500px, 24vw, 600px); /* separación entre nombres: controla cuánto asoman los vecinos */
   --ease-names: cubic-bezier(.65, 0, .35, 1);   /* arranque y llegada suaves */
   --fs-h1: 2.5rem;           /* 40px · titulares grandes de sección (escritorio): «Un hotel en el centro histórico…», «La habitación es solo el principio…», opiniones, Córdoba, «Lo esencial…», intros de página y «Más sobre Viento 10». En tableta: --fs-statement-tablet */
   --fs-room-name: 2.5rem;    /* 40px · nombre de la habitación (Canela) */
@@ -143,23 +107,11 @@
   --gallery-bg-dark: 20%;      /* galería: cuánto negro se mezcla con el verde del fondo (0% = verde original) */
   --faq-time: .6s;             /* apertura y cierre de las preguntas frecuentes */
   --room-max: 1125px;          /* ancho máximo de cada habitación (foto 1125px en Figma) */
+  --room-card-brightness: 0.6; /* fotos de portada: 1 = original · 0.6 = 40% más oscura (igual que el hero) */
   /* El Hotel · La calle del Viento · móvil */
   --street-m-width: 78%;   /* ancho de cada foto (la 1.ª y la 3.ª a la izquierda, la 2.ª a la derecha) */
-  --street-m-gap: 90px;    /* espacio entre una foto con su pie y la siguiente */
-  /* Galería de habitaciones · móvil */
-  --gallery-m-close-top: 45px;     /* «Cerrar» desde arriba */
-  --gallery-m-head-top: 95px;      /* nombre de la habitación desde arriba */
-  --gallery-m-min-gap: 40px;       /* espacio mínimo entre el nombre y la foto, y entre la foto y las miniaturas */
-  --gallery-m-thumbs-bottom: 36px; /* miniaturas desde abajo */
-  --gallery-m-thumb-h: 50px;       /* alto de las miniaturas */
   /* Galería de habitaciones · tableta en vertical */
-  --gallery-t-close-top: 50px;     /* «Cerrar» desde arriba */
-  --gallery-t-head-top: 105px;     /* nombre de la habitación desde arriba */
   --gallery-t-stage-top: 220px;    /* el hueco de la foto empieza aquí (bajo los datos) */
-  --room-gallery-bottom: 80px; /* distancia de «Ver galería» al borde inferior de la foto (escritorio); antes 70px */
-  --room-details-gap: 8px;     /* espacio entre la línea «Detalles.» y la descripción */
-  --room-details-weight: 500;  /* grosor de la línea «Detalles.» (Gotham Medium) */
-  --room-card-brightness: 0.6; /* fotos de portada: 1 = original · 0.6 = 40% más oscura (igual que el hero) */
 
   /* Pantalla de carga */
   --loader-time: .7s;         /* subida y bajada de la cortina de carga (menos = más rápido) */
@@ -173,7 +125,6 @@
   --enter-zoom: 1.12;        /* tamaño inicial de la foto del hero (1 = sin zoom) */
   --enter-zoom-time: 2.4s;   /* duración del zoom de la foto */
   --enter-fade-time: 1.2s;   /* fundido de logo, cabecera, titular y textos */
-  --enter-distance: 20px;    /* cuánto suben al aparecer */
   --enter-stagger: .2s;      /* retraso entre un grupo y el siguiente */
 
   /* Sobre Córdoba · mapa de la ruta */
@@ -182,7 +133,6 @@
   --loader-mark-delay: 1s;  /* pausa con la pantalla vacía antes de que aparezca el símbolo */
   --loader-mark-fade: 1s;  /* entrada del texto del símbolo */
   --loader-mark-out: .4s;   /* salida: lo que tarda el símbolo en fundirse antes de que suba la cortina (menos = más rápido) */
-  --loader-mark-distance: 15px; /* cuánto sube el texto mientras aparece */
   --loader-draw: 1s;      /* lo que tarda en dibujarse cada línea del símbolo */
   --loader-draw-stagger: .08s; /* retraso entre una línea y la siguiente */
   --loader-hold: .5s;        /* tiempo que se queda el símbolo después de cargar la página */
@@ -193,7 +143,7 @@
   --menu-text-time: .5s;     /* aparición de etiquetas, logo, redes e imagen */
   --menu-stagger: .08s;      /* retraso entre una etiqueta y la siguiente */
   --menu-line-time: 1s;      /* la línea vertical se dibuja de arriba abajo */
-  --btn-hover-time: .7s;     /* hover de los botones (Reservar, Menú…): más = más lento; antes .3s */
+  --btn-hover-time: .7s;     /* hover de los botones (Reservar, Menú…): más = más lento */
   --menu-img-fade: .5s;      /* fundido de la foto al pasar por cada etiqueta */
 
   /* Carrusel de Experiencia */
@@ -203,41 +153,22 @@
   /* Carrusel de opiniones */
   --reviews-autoplay: 15s;    /* tiempo que se ve cada opinión */
   --reviews-fade: 1s;        /* fundido entre opiniones */
-  --reviews-max: 1000px;     /* ancho máximo del texto de cada opinión (unos 70 caracteres por línea); antes 900px */
-  --room-list-end: 16.25rem; /* Habitaciones: relleno bajo la última tarjeta (260px); deja 220px visibles hasta la foto a todo el ancho; antes 12.5rem = 160px visibles */
-  --route-map-gap: 250px;   /* Sobre Córdoba: espacio entre la frase «La mejor forma de recorrer…» y el mapa; antes 160px */
   --caption-gap: 20px;      /* espacio entre una foto y su pie de foto (todas las páginas) */
-  --guide-note-max: 330px;  /* Sobre Córdoba (móvil y tableta): ancho máximo de las notas de 40°C y salmorejo */
-  --leaf-gap: 20px; /* El hotel: espacio entre la hoja y «Te esperamos en Viento 10»; antes 60px */
-  --leaf-size-mobile: 140px;  /* móvil · El hotel: ancho de la hoja (antes 140px, como en escritorio) */
-  --leaf-gap-mobile: 0px;     /* móvil: espacio entre la hoja y el texto de debajo (escritorio: --leaf-gap) */
+  --leaf-size-mobile: 140px;  /* móvil · El hotel: ancho de la hoja */
   --pair-narrow-mobile: 48%;  /* móvil · fotos escalonadas (Home y Vivir): ancho de la foto estrecha */
   --pair-wide-mobile: 86%;    /* móvil · fotos escalonadas: ancho de la foto ancha */
-  --pair-tall-mobile: 61%;    /* móvil · Vivir: ancho del baño (vertical) junto a «Toallas frescas» */
-  --pair-gap-mobile: 40px;    /* móvil · fotos escalonadas: espacio vertical entre ellas (antes 20px) */
-  --city-text-top: 400; /* escritorio: distancia en px (a 1440) del texto «Sobre Córdoba» al borde superior de su foto; antes 225 */
-  --city-text-top-mobile: 100px; /* móvil: distancia del texto «Sobre Córdoba» al borde superior de su foto (antes 64px) */
-  --footer-side-mobile: 60px;  /* móvil · footer: margen a izquierda y derecha del contenido */
+  --pair-gap-mobile: 40px;    /* móvil · fotos escalonadas: espacio vertical entre ellas */
+  --city-text-top: 400; /* escritorio: distancia en px (a 1440) del texto «Sobre Córdoba» al borde superior de su foto */
   --footer-block-mobile: 40px; /* móvil · footer: espacio arriba y abajo de cada bloque (entre líneas) */
-  --reviews-pad: 16.25rem;      /* espacio arriba y abajo de la sección de opiniones (240px); antes 12.5rem = 200px */
-  --eyebrow-gap-mobile: 10px;   /* móvil: espacio entre el antetítulo y el texto de debajo (antes 20px) */
+  --reviews-pad: 16.25rem;      /* espacio arriba y abajo de la sección de opiniones (260px) */
   --screen-h-full: 100vh;   /* alto visible mayor (barra del navegador oculta); lo calcula main.js. Pases de fotos a pantalla completa */
   --screen-h: 100vh;            /* alto visible de la pantalla; main.js lo cambia por el alto real (iPad/móvil: sin la barra del navegador) */
-  --actions-width-tablet: 440px; /* tableta en vertical: ancho de los botones Reservar + Menú (abajo, centrados) */
-  --hero-title-lift: 75px;      /* móvil y tableta en vertical: cuánto sube el titular del hero para quedar equilibrado entre el logo y la frase de abajo */
-  --intro-pad-tablet: 120px;    /* tableta: espacio arriba y abajo del texto de entrada de cada página (escritorio 200px, móvil 100px) */
-  --eyebrow-gap: 10px;          /* tableta y escritorio: espacio entre el antetítulo y el texto de debajo (antes 20px) */
-  --statement-link-gap-mobile: 24px; /* móvil: espacio entre el texto y su enlace («Descubre el hotel»…); antes 36px */
   --statement-max-tablet: 600px;     /* tableta: ancho máximo de los textos centrados («Un hotel en el centro histórico…») */
-  --reviews-bottom-tablet: 120px;    /* tableta: espacio debajo de Testimonios (escritorio 260px) */
-  --welcome-title-gap: 100px;        /* Bienvenida: espacio bajo «Bienvenidos al hotel Viento 10» hasta la primera foto (antes 3vw ≈ 43px a 1440) */
-  --welcome-title-gap-mobile: 60px;  /* lo mismo en móvil (antes 40px) */
   --fs-subhead-tablet: 1.125rem;     /* tableta (vertical y horizontal): ladillos, 18px */
   --fs-lead-tablet:    1.5rem;       /* tableta en vertical (El hotel): entradilla, 24px */
   --fs-body-tablet:    .875rem;      /* móvil y tableta en vertical (El hotel): texto corrido, 14px */
   --lh-body-tablet:    var(--lh-body); /* móvil y tableta en vertical: el mismo interlineado que en toda la web */
   --fs-statement-tablet: 1.625rem;   /* tableta: texto centrado («Un hotel en el centro histórico…»): 26px */
-  --reviews-deco-top-mobile: 140px; /* móvil · opiniones: altura de los dientes de león desde arriba de la sección (antes 40px); más alto = más cerca de la cita */
   --reviews-move: 30px;      /* distancia que sube cada opinión al aparecer (0 = solo fundido) */
   --reviews-fade-delay: .6s; /* la nueva entra cuando la anterior ya casi se ha ido */
 
@@ -253,17 +184,15 @@
   --hero-zoom-time: 15s; /* duración del zoom: conviene que sea algo más que --hero-time + --hero-fade */
 }
 
-/* Tableta: tamaño de los titulares del hero */
 @media (min-width: 768px) and (max-width: 1199px) {
   :root { --fs-page-title: 2.25rem; }    /* 36px · «Nuestras habitaciones»… */
 }
 
-/* Móvil: tamaños de texto propios */
 @media (max-width: 767px) {
   :root {
-    --fs-entradilla: 1.5rem;    /* 24px · opiniones y textos con ese estilo; antes 22px */
+    --fs-entradilla: 1.5rem;    /* 24px · opiniones y textos con ese estilo */
     --fs-ladillo: 1.125rem;     /* 18px · ladillos («Cuidado de cada día»…) */
-    --fs-page-title: 2.375rem;  /* 38px · titulares del hero («Nuestras habitaciones»…); antes 44px */
-    --fs-display: 2.75rem;      /* 44px · textos caligráficos Bon Vivant («Bienvenidos»…); antes 40px */
+    --fs-page-title: 2.375rem;  /* 38px · titulares del hero («Nuestras habitaciones»…) */
+    --fs-display: 2.75rem;      /* 44px · textos caligráficos Bon Vivant («Bienvenidos»…) */
   }
 }
