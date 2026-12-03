@@ -1032,17 +1032,21 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   line-height: 1.1;
   text-transform: uppercase;
 }
+.room-card__info { max-width: 620px; }
+/* Línea de datos sobre la descripción: «Detalles. 2 personas • Cama…» */
 .room-card__details {
-  margin: 0;
-  font-size: var(--fs-room-details);          /* 16px */
-  letter-spacing: .05em;
+  margin: 0 0 var(--room-details-gap);
+  font-size: .875rem;                         /* 14px, como la descripción */
+  font-weight: var(--room-details-weight);
+  letter-spacing: .02em;
+  color: var(--c-olive-dark);
 }
 /* "Ver galería": centrado abajo; estilo y flecha de .link-arrow, en blanco */
 .room-card__gallery {
   position: absolute;
   z-index: 1;                                 /* por encima del velo */
   left: 50%;
-  bottom: 70px;
+  bottom: var(--room-gallery-bottom);
   transform: translateX(-50%);
   color: var(--c-white);
 }
@@ -1078,7 +1082,6 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   .room-list { padding: 0 var(--gutter-sm) 100px; }
   .room-card { margin-bottom: 100px; }
   .room-card__name { font-size: 1.5rem; }
-  .room-card__details { display: none; }   /* móvil: sin personas ni camas */
   .room-card__media { aspect-ratio: 4 / 5; }   /* móvil: vertical (antes 4/3) */
   .room-card__gallery { bottom: 40px; }
   .room-card__foot { flex-direction: column; gap: 25px; margin-top: 25px; }
@@ -1094,7 +1097,6 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   .room-list { padding-left: var(--text-side-tablet); padding-right: var(--text-side-tablet); }
   /* Lo que va encima de la foto, al tamaño del móvil */
   .room-card__name { font-size: 1.5rem; }      /* 24px */
-  .room-card__details { display: none; }       /* sin personas ni camas */
   .room-card__gallery { bottom: 40px; }
 }
 
@@ -1387,12 +1389,16 @@ html:has(body.no-scroll) { overflow: hidden; } /* Safari: si no, la página de d
 .gallery__thumbs img { display: block; height: 50px; width: auto; }
 
 @media (max-width: 767px) {
-  .gallery { padding: 80px var(--gutter-sm) 30px; gap: 25px; }
-  .gallery__close { top: 25px; right: var(--gutter-sm); }
+  /* Móvil: «Cerrar» centrado arriba, nombre y datos debajo, foto centrada en el hueco libre y miniaturas abajo */
+  .gallery[open] { display: block; padding: 0; }
+  .gallery__close { top: var(--gallery-m-close-top); left: 50%; right: auto; translate: -50% 0; }
+  .gallery__head { position: absolute; top: var(--gallery-m-head-top); left: var(--gutter-sm); right: var(--gutter-sm); }
   .gallery__name { font-size: 1.25rem; }
-  .gallery__img { max-height: 55vh; }
-  .gallery__thumbs { justify-content: flex-start; }
-  .gallery__thumbs img { height: 40px; }
+  .gallery__details { margin-top: 8px; font-size: .875rem; letter-spacing: .02em; text-transform: none; } /* «1-2 personas • Cama doble», en minúsculas */
+  .gallery__stage { position: absolute; top: var(--gallery-m-stage-top); bottom: var(--gallery-m-stage-bottom); left: var(--gutter-sm); right: var(--gutter-sm); width: auto; }
+  .gallery__img { max-width: 100%; max-height: calc(var(--screen-h) - var(--gallery-m-stage-top) - var(--gallery-m-stage-bottom)); } /* la foto entera: horizontales a todo el ancho, verticales a todo el alto del hueco */
+  .gallery__thumbs { position: absolute; left: var(--gutter-sm); right: var(--gutter-sm); bottom: var(--gallery-m-thumbs-bottom); justify-content: flex-start; }
+  .gallery__thumbs img { height: var(--gallery-m-thumb-h); }
   .gallery__nav { display: none; }           /* en móvil se desliza con el dedo */
 }
 
@@ -1650,10 +1656,12 @@ html:has(body.no-scroll) { overflow: hidden; } /* Safari: si no, la página de d
 .street__item--wide .caption { margin-top: var(--caption-gap); }
 
 @media (max-width: 767px) {
-  .street { flex-direction: column; gap: 60px; padding: 0 var(--gutter-sm) 100px; }
-  .street__item { width: 100%; }
+  /* Móvil: fotos al 78% en zigzag (izquierda · derecha · izquierda) */
+  .street { flex-direction: column; gap: var(--street-m-gap); padding: 0 var(--gutter-sm) 100px; }
+  .street__item { width: var(--street-m-width); }
   .street__item--low,
-  .street__item--wide { margin: 0; }
+  .street__item--wide { width: var(--street-m-width); margin: 0; }
+  .street__item--low { align-self: flex-end; }   /* la segunda, pegada a la derecha */
 }
 
 /* Cita de Gerardo hijo: mismo bloque que la de su padre, con firma en vez de botón */
@@ -2202,8 +2210,8 @@ body.menu-leaving .menu__col::after { scale: 1 0; transition-delay: 0s; }
   .menu__contact { grid-row: 6; position: static; margin: 0; gap: 2px; }   /* email y teléfono en el sitio de las redes · separados: cómodos de pulsar */
   .menu__contact a { padding: 6px 0; font-size: 1rem; }   /* correo y teléfono: 16px */
   .menu__social { display: none; }             /* móvil: sin redes sociales en el menú */
-  /* Idioma bajo el logo: ES · EN · FR · DE, el elegido resaltado */
-  .menu__lang { display: flex; grid-row: 7; align-self: start; gap: 4px; margin: 24px 0 0; padding: 0; list-style: none; } /* debajo del teléfono */
+  /* Idioma bajo el logo: ES · EN, el elegido resaltado */
+  .menu__lang { display: flex; grid-row: 1; align-self: center; gap: 4px; margin: 0; padding: 0; list-style: none; } /* en el hueco entre el logo y las etiquetas, centrado */
   .menu__lang button {
     min-width: 44px;                            /* zona cómoda para el dedo */
     height: 36px;
@@ -2584,10 +2592,12 @@ html.is-loading body { background: transparent; }
 
 /* Tableta en vertical · galería: foto más ancha (40px a los lados), sin flechas (se desliza con el dedo) */
 @media (min-width: 768px) and (max-width: 1023px) and (orientation: portrait) {
-  .gallery__head { left: 120px; right: 120px; }
-  .gallery__close { right: 40px; }
-  .gallery__stage { left: 40px; right: 40px; }
-  .gallery__img { max-width: calc(100vw - 80px); }
+  /* como en móvil: «Cerrar» centrado arriba, nombre y datos debajo, foto en el hueco libre */
+  .gallery__close { top: var(--gallery-t-close-top); left: 50%; right: auto; translate: -50% 0; }
+  .gallery__head { top: var(--gallery-t-head-top); left: 40px; right: 40px; }
+  .gallery__details { display: block; margin-top: 10px; font-size: 1rem; letter-spacing: .02em; text-transform: none; }
+  .gallery__stage { top: var(--gallery-t-stage-top); left: 40px; right: 40px; }
+  .gallery__img { max-width: calc(100vw - 80px); max-height: calc(var(--screen-h) - var(--gallery-t-stage-top) - 125px); }
   .gallery__thumbs { left: 40px; right: 40px; overflow: hidden; justify-content: center; } /* sin scroll horizontal: las miniaturas se estrechan para caber todas */
   .gallery__thumbs button { flex: 0 1 auto; min-width: 0; }
   .gallery__thumbs img { width: 100%; height: 40px; object-fit: cover; }

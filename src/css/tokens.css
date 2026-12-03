@@ -144,6 +144,23 @@
   --gallery-bg-dark: 20%;      /* galería: cuánto negro se mezcla con el verde del fondo (0% = verde original) */
   --faq-time: .6s;             /* apertura y cierre de las preguntas frecuentes */
   --room-max: 1125px;          /* ancho máximo de cada habitación (foto 1125px en Figma) */
+  /* El Hotel · La calle del Viento · móvil */
+  --street-m-width: 78%;   /* ancho de cada foto (la 1.ª y la 3.ª a la izquierda, la 2.ª a la derecha) */
+  --street-m-gap: 90px;    /* espacio entre una foto con su pie y la siguiente */
+  /* Galería de habitaciones · móvil */
+  --gallery-m-close-top: 45px;     /* «Cerrar» desde arriba */
+  --gallery-m-head-top: 95px;      /* nombre de la habitación desde arriba */
+  --gallery-m-stage-top: 200px;    /* el hueco de la foto empieza aquí (bajo los datos) */
+  --gallery-m-stage-bottom: 110px; /* y acaba a esta distancia del borde inferior (sobre las miniaturas) */
+  --gallery-m-thumbs-bottom: 36px; /* miniaturas desde abajo */
+  --gallery-m-thumb-h: 50px;       /* alto de las miniaturas */
+  /* Galería de habitaciones · tableta en vertical */
+  --gallery-t-close-top: 50px;     /* «Cerrar» desde arriba */
+  --gallery-t-head-top: 105px;     /* nombre de la habitación desde arriba */
+  --gallery-t-stage-top: 220px;    /* el hueco de la foto empieza aquí (bajo los datos) */
+  --room-gallery-bottom: 80px; /* distancia de «Ver galería» al borde inferior de la foto (escritorio); antes 70px */
+  --room-details-gap: 8px;     /* espacio entre la línea «Detalles.» y la descripción */
+  --room-details-weight: 500;  /* grosor de la línea «Detalles.» (Gotham Medium) */
   --room-card-brightness: 0.6; /* fotos de portada: 1 = original · 0.6 = 40% más oscura (igual que el hero) */
 
   /* Pantalla de carga */
