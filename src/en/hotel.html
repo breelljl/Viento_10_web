@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en" class="is-loading">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Hotel • Viento 10, Boutique Hotel in Córdoba</title>
+  <link rel="alternate" hreflang="es" href="../hotel.html">
+  <link rel="alternate" hreflang="en" href="hotel.html">
+  <link rel="stylesheet" href="../css/tokens.css?v=2026-12-04a">
+  <link rel="stylesheet" href="../css/style.css?v=2026-12-04a">
+</head>
+<body>
+
+  <!-- ============ PANTALLA DE CARGA ============ -->
+  <div class="loader" aria-hidden="true">
+    <svg class="loader__mark" viewBox="0 0 85 122" width="104" height="150"><path pathLength="1" style="--i: 0" d="M42.3237 1C65.1462 1 83.6474 19.4194 83.6474 42.141V79.859C83.6474 102.581 65.1462 121 42.3237 121C19.5013 121 1 102.581 1 79.859V42.141C1 19.4194 19.5013 1 42.3237 1Z"/><path pathLength="1" style="--i: 1" d="M1.1521 70.8845H83.4654"/><path pathLength="1" style="--i: 2" d="M42.5 36.9314L42.5 19.4314"/><path pathLength="1" style="--i: 2" d="M42.5 36.9314L36.4214 20.4878"/><path pathLength="1" style="--i: 2" d="M42.5 36.9314L31.0786 23.526"/><path pathLength="1" style="--i: 2" d="M42.5 36.9314L27.1096 28.1789"/><path pathLength="1" style="--i: 2" d="M42.5 36.9314L25 33.8932"/><path pathLength="1" style="--i: 2" d="M42.5 36.9314L25 39.9697"/><path pathLength="1" style="--i: 2" d="M42.5 36.9314L27.1096 45.6789"/><path pathLength="1" style="--i: 2" d="M42.5 36.9314L31.0786 50.3369"/><path pathLength="1" style="--i: 2" d="M42.5 36.9314L36.4214 53.3751"/><path pathLength="1" style="--i: 2" d="M42.5 36.9314L42.5 54.4314"/><path pathLength="1" style="--i: 2" d="M42.5 36.9314L48.5785 53.3751"/><path pathLength="1" style="--i: 2" d="M42.5 36.9314L53.9214 50.3369"/><path pathLength="1" style="--i: 2" d="M42.5 36.9314L57.8903 45.6789"/><path pathLength="1" style="--i: 2" d="M42.5 36.9314L59.9999 39.9697"/><path pathLength="1" style="--i: 2" d="M42.5 36.9314L59.9999 33.8932"/><path pathLength="1" style="--i: 2" d="M42.5 36.9314L57.8903 28.1789"/><path pathLength="1" style="--i: 2" d="M42.5 36.9314L53.9214 23.526"/><path pathLength="1" style="--i: 2" d="M42.5 36.9314L48.5785 20.4878"/><path pathLength="1" style="--i: 3" d="M27.4417 86.5898L32.781 84.6304H34.1173V120.226"/><path pathLength="1" style="--i: 4" d="M39.7908 96.4895V96.423C39.7908 90.0127 43.5569 84.4006 49.4976 84.4006C55.4383 84.4006 59.1375 89.9462 59.1375 96.3565V96.423C59.1375 102.833 55.3654 108.445 49.4307 108.445C43.4961 108.445 39.7908 102.9 39.7908 96.4895Z"/></svg>
+    <p class="loader__text">Hotel Viento 10<br>Córdoba</p>
+  </div>
+  <noscript><style>.loader { display: none; } html.is-loading { overflow: auto; background: none; }</style></noscript>
+
+  <!-- ============ HEADER ============ -->
+  <header class="header">
+    <a class="hero__logo" href="index.html"><img src="../assets/img/home/slider_hero/logo-viento.svg" data-dark-src="../assets/img/home/slider_hero/logo-viento_oscuro.svg" alt="Viento 10 · Home" width="210" height="40"></a>  <!-- logo fijo, siempre visible -->
+    <div class="header__meta">
+      <nav class="header__nav" aria-label="Main">
+        <a href="habitaciones.html">Rooms</a>
+        <a href="hotel.html">The Hotel</a>
+        <a href="vivir.html">Life at Viento 10</a>
+      </nav>
+    </div>
+    <div class="lang header__lang" id="lang">
+      <button class="lang__toggle" type="button" aria-haspopup="true" aria-expanded="false">
+        <span class="lang__current">EN</span>
+        <svg class="lang__arrow" width="8" height="8" viewBox="0 0 8 8" aria-hidden="true"><path d="M0.5 2.5L4 6L7.5 2.5" fill="none" stroke="currentColor" stroke-width="1"/></svg>
+      </button>
+      <ul class="lang__list" hidden>
+        <li><button type="button" lang="es" aria-label="Español">ES</button></li>
+        <li><button type="button" lang="en" aria-current="true" aria-label="English">EN</button></li>
+      </ul>
+    </div>
+    <div class="header__actions">
+      <a href="https://direct-book.com/properties/viento10direct?locale=en&amp;items[0][adults]=1&amp;items[0][children]=0&amp;items[0][infants]=0&amp;currency=EUR&amp;trackPage=yes" class="btn btn--light" target="_blank" rel="noopener">Book</a>
+      <button class="btn btn--olive menu-toggle" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+    </div>
+  </header>
+
+  <!-- ============ MENÚ DESPLEGABLE ============ -->
+  <div class="menu" id="menu" aria-hidden="true">
+    <div class="menu__col">
+      <ul class="menu__lang" aria-label="Language"> <!-- solo en móvil: en escritorio el idioma está en la cabecera -->
+        <li><button type="button" lang="es" aria-label="Español">ES</button></li>
+        <li><button type="button" lang="en" aria-current="true" aria-label="English">EN</button></li>
+      </ul>
+      <nav class="menu__nav" aria-label="Menu">
+        <a href="index.html" style="--i: 0"><span>Home</span></a>
+        <a href="hotel.html" style="--i: 1"><span>The Hotel</span></a>
+        <a href="habitaciones.html" style="--i: 2"><span>Rooms</span></a>
+        <a href="vivir.html" style="--i: 3"><span>Life at Viento 10</span></a>
+        <a href="cordoba.html" style="--i: 4"><span>About Córdoba</span></a>
+        <a href="../blog.html" style="--i: 5"><span>Blog</span></a>
+        <a href="contacto.html" style="--i: 6"><span>Contact</span></a>
+      </nav>
+      <p class="menu__contact">
+        <a href="mailto:cordoba@hotelviento10.es">cordoba@hotelviento10.es</a>
+        <a href="tel:+34744655732">+34 744 655 732</a>
+      </p>
+      <ul class="menu__social">
+        <li><a href="https://api.whatsapp.com/send/?phone=34744655732&amp;text=Hi%21+I%27d+like+to+ask+about...&amp;type=phone_number&amp;app_absent=0" target="_blank" rel="noopener" aria-label="WhatsApp"><img src="../assets/img/home/cordoba/img_whatsapp.svg" alt="" width="40" height="40"></a></li>
+        <li><a href="https://www.instagram.com/viento10hotel/" target="_blank" rel="noopener" aria-label="Instagram"><img src="../assets/img/home/cordoba/img_instagram.svg" alt="" width="40" height="40"></a></li>
+        <li><a href="https://www.facebook.com/hotelviento10cordoba/" target="_blank" rel="noopener" aria-label="Facebook"><img src="../assets/img/home/cordoba/img_facebook.svg" alt="" width="40" height="40"></a></li>
+      </ul>
+    </div>
+    <div class="menu__media">
+      <img class="menu__img is-active" data-for="index.html" src="../assets/img/home/Menu/img_hierba_viento.jpg" alt="Green grass swaying in the wind">
+      <img class="menu__img" data-for="hotel.html" src="../assets/img/home/Menu/img_menu_hotel.jpg" alt="Stone fountain with a water spout beside a white wall">
+      <img class="menu__img" data-for="habitaciones.html" src="../assets/img/home/Menu/img_menu_habitaciones.jpg" alt="Coloured light reflections on a white wall and a stone floor">
+      <img class="menu__img" data-for="vivir.html" src="../assets/img/home/Menu/img_menu_vivir-viento.jpg" alt="Indoor pool with light and shadow on the walls">
+      <img class="menu__img" data-for="cordoba.html" src="../assets/img/home/Menu/img_menu_sobre-cordoba.jpg" alt="Façades in the historic centre of Córdoba under a blue sky">
+      <img class="menu__img" data-for="blog.html" src="../assets/img/home/Menu/img_menu_blog.png" alt="Calle del Viento street sign seen through leaves">
+      <img class="menu__img" data-for="contacto.html" src="../assets/img/home/Menu/img_menu_contacto.jpg" alt="Key to room 209 with a leather key ring on marble">
+    </div>
+  </div>
+
+  <main>
+    <!-- ============ HERO · EL HOTEL ============ -->
+    <section data-dark class="hero hero--page" id="inicio">
+      <div class="hero__slides">
+        <img class="hero__bg is-active" src="../assets/img/hotel/img_hotel_hero.jpg" alt="Patio at Viento 10 with arches and columns">
+      </div>
+      <h1 class="hero__title">Discover <em>The Hotel</em></h1>
+      <div class="hero__bottom">
+        <p class="hero__tagline">Personal care, privacy<br>and silence</p>
+        <span class="hero__scroll" aria-hidden="true"></span> <!-- línea animada -->
+      </div>
+    </section>
+
+    <!-- ============ ENTRADA ============ -->
+    <section class="page-intro">
+      <div class="statement reveal">
+        <p class="eyebrow eyebrow--pre">The Hotel</p>
+        <p class="statement__text">Welcome to Viento 10, a house woven from light and silence where every guest finds their own rhythm.</p>
+      </div>
+    </section>
+
+    <!-- ============ CUIDADO DE CADA DÍA ============ -->
+    <section class="care">
+      <div class="care__media reveal">
+        <picture>
+          <source media="(max-width: 767px)" srcset="../assets/img/hotel/img_salon_movil.jpg">
+          <img class="care__img" data-parallax="0.1" src="../assets/img/hotel/img_salon.jpg" alt="Guest relaxing in the lounge next to the garden">
+        </picture>
+      </div>
+      <div class="care__body">
+        <h2 class="care__title reveal">Everyday care</h2>
+        <div class="care__text reveal">
+          <p class="care__lead">The house has changed hands, appearance and purpose, yet it has kept its way of being: simple, attentive and unhurried.</p>
+          <p>The thick walls of rammed earth, the bricks of the patio arches and the solid stone of the columns hold centuries of history. Sheltered within them is a quiet, intimate devotion: values handed down from one generation to the next, which surface, quite suddenly, in a glass of leche merengada (a chilled cinnamon milk) for our guests, a gesture that no menu or protocol records. It is a love of beautiful things, well made. We don't want to steal the spotlight during your stay: we love calm, and we work so that your days in Córdoba can be days of beauty and serenity.</p>
+        </div>
+      </div>
+      <p class="script-title care__script reveal">History, discretion and spontaneity.</p>
+    </section>
+
+    <!-- ============ UNA CASA QUE ACOGE ============ -->
+    <section class="story">
+      <div class="story__media">
+        <picture>
+          <source media="(max-width: 767px)" srcset="../assets/img/hotel/img_pasillo_movil.jpg">
+          <img class="story__img" data-parallax="0.1" src="../assets/img/hotel/img_pasillo.jpg" alt="Glazed gallery above the patio arches">
+        </picture>
+      </div>
+      <div class="care__body story__body">
+        <h2 class="care__title reveal">A house that welcomes<br class="br-desktop"> and enchants</h2>
+        <div class="care__text story__text reveal">
+          <p>Before it was a hotel, these walls were part of the old Hospital de los Santos Mártires, a Mudéjar building from the late 14th century. In those days a hospital was above all a house that took in people who arrived in need of care and rest. Over the centuries its use changed, but the house has not forgotten that founding principle: care and rest for body and soul.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ EL FLECHAZO · GERARDO HOLGADO ============ -->
+    <section class="founder">
+      <div class="founder__photo reveal"><img src="../assets/img/hotel/img_gerardo_padre.png" alt="Gerardo Holgado"></div>
+      <p class="founder__quote reveal">That vocation for welcoming also won over the person who one day walked through its door.</p>
+      <button class="founder__more reveal" type="button" aria-expanded="false" aria-controls="relato">
+        <span class="founder__icon" aria-hidden="true"></span>
+        Read Gerardo<br>Holgado's story
+      </button>
+      <div class="founder__story" id="relato">
+        <div>
+          <p>It is a summer afternoon in 2005. I am out walking along Calle del Sol. On a lamppost, someone has put up an advert for a house for sale in the neighbourhood. There is a contact number, and curiosity urges me to call.</p>
+          <p>A woman answers at the other end: Mabel. We agree to meet that same afternoon at the house itself, just next door, at number 10, Calle del Viento. As I turn the corner of the street, a delicious breeze brushes the walls of the old Church of Santiago and wraps itself around me. It feels as if summer has paused, and with every step I walk into another season. I knock at the door. Carlos, Mabel's husband, opens it. Inside, I find an uneven, cool patio. A green awning covers the patio from the roof terrace, and I am reminded of my grandmother María's house.</p>
+          <p>Carlos is a luthier by trade and Mabel is a concert cellist. They have a small boy who potters about the patio. The smell of worked wood drifting out of Carlos's workshop fills everything.</p>
+          <p>They show me the house and, despite the layers of building work that spoil the original house, there is something about it that bewitches me deeply. Although I have no intention of buying anything (I have no money either), I arrange to meet them again to keep chatting another day.</p>
+          <p>I suspect that behind this second meeting lies an old longing that now wants to come to the surface. A longing that has been taking shape on every trip Gema and I have made, yet is older still. A dream from childhood, when I built houses of mud and pebbles with my own hands. A dream shaped by the natural hospitality of my grandmother María López Alarcón, which runs through my veins too.</p>
+          <p>And so, with what little I have to work with, I set about surrendering to fate. But the thing is, I haven't got a penny to my name…</p>
+          <p class="founder__sign">Gerardo Holgado</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ LA CASA QUE FUE, LA CASA QUE ES ============ -->
+    <section class="remodel">
+      <!-- Carrusel continuo con las fotos de la remodelación (mismo componente que Experiencia en la Home) -->
+      <div class="strip strip--remodel">
+        <div class="strip__track">
+            <img class="strip__img" src="../assets/img/hotel/_img_remodelacion/00_remodelacion.jpg" alt="Façade of the house at number 10, Calle Ronquillo Briceño, before the works">
+            <img class="strip__img" src="../assets/img/hotel/_img_remodelacion/01_remodelacion.jpg" alt="Man on a ladder inspecting the wooden ceiling beams">
+            <img class="strip__img" src="../assets/img/hotel/_img_remodelacion/02_remodelacion.jpg" alt="Builders working beneath a brick arch during the works">
+            <img class="strip__img" src="../assets/img/hotel/_img_remodelacion/03_remodelacion.jpg" alt="Column with its capital and the springing of the arches, its pieces numbered for restoration">
+            <img class="strip__img" src="../assets/img/hotel/_img_remodelacion/04_remodelacion.jpg" alt="Three people posing beside scaffolding in a freshly painted room">
+            <img class="strip__img" src="../assets/img/hotel/_img_remodelacion/05_remodelacion.jpg" alt="Smiling woman on scaffolding during the works">
+            <img class="strip__img" src="../assets/img/hotel/_img_remodelacion/06_remodelacion.jpg" alt="Patio under construction, with brick arches and the half-built gallery">
+            <img class="strip__img" src="../assets/img/hotel/_img_remodelacion/07_remodelacion.jpg" alt="Smiling man leaning on scaffolding">
+            <img class="strip__img" src="../assets/img/hotel/_img_remodelacion/08_remodelacion.jpg" alt="Two builders installing the glazed gallery over the patio">
+            <img class="strip__img" src="../assets/img/hotel/_img_remodelacion/09_remodelacion.jpg" alt="Press cutting about the hotel opening on Calle Ronquillo Briceño">
+            <img class="strip__img" src="../assets/img/hotel/_img_remodelacion/10_remodelacion.jpg" alt="Finished patio with its arches, stone columns and yellow armchairs">
+            <img class="strip__img" src="../assets/img/hotel/_img_remodelacion/11_remodelacion.jpg" alt="Glazed corridor above the patio, now finished">
+            <img class="strip__img" src="../assets/img/hotel/_img_remodelacion/12_remodelacion.jpg" alt="Detail of two restored stone columns">
+            <img class="strip__img" src="../assets/img/hotel/_img_remodelacion/13_remodelacion.jpg" alt="Original column numbered for restoration, in the patio during the works">
+            <img class="strip__img" src="../assets/img/hotel/_img_remodelacion/14_remodelacion.jpg" alt="First-floor gallery under construction, overlooking the patio">
+        </div>
+      </div>
+      <div class="care__body story__body">
+        <h2 class="care__title reveal">The house that was,<br class="br-desktop"> the house that is</h2>
+        <div class="care__text story__text reveal">
+          <p>The works took six years. During that time, archaeological remains came to light, glinting like gold nuggets beneath water: the gallery of arches, the colonnaded patio, the walled-up arch now on show in one of the rooms. Passionate about architecture and design since childhood, Gerardo (father) had a great deal to do with the way the house is today: a deep blend of contemporary lines and a world now gone, stoic restraint and southern light.</p>
+          <p>Because it sits beside the great bend of the Guadalquivir as it passes through Córdoba, our street gathers the currents of air that travel on the river's back and pumps them, like a heart, into the city. That same wind then spilled into Calle del Sol, now Agustín Moreno. How beautiful the old names are. We are the hotel at number 10 of the old Calle del Viento.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ LA CALLE DEL VIENTO: dos fotos con pie ============ -->
+    <section class="street">
+      <figure class="street__item reveal">
+        <img src="../assets/img/hotel/img_exterior.jpg" alt="Entrance to Viento 10">
+        <figcaption class="caption">The entrance to Viento 10, discreet and white like the rest of the street.</figcaption>
+      </figure>
+      <figure class="street__item street__item--low reveal">
+        <img src="../assets/img/hotel/img_viento10_rotulo.jpg" alt="The true name of the old street">
+        <figcaption class="caption">The old street gives the hotel its name.</figcaption>
+      </figure>
+      <figure class="street__item street__item--wide reveal">
+        <img src="../assets/img/hotel/img_entrada_patio.jpg" alt="Sculpture beneath the patio's colonnade arch">
+        <figcaption class="caption">Ancient stone, modern lines.</figcaption>
+      </figure>
+    </section>
+
+    <!-- ============ GERARDO HOLGADO (HIJO) ============ -->
+    <section class="founder founder--son">
+      <div class="founder__photo reveal"><img src="../assets/img/hotel/img_gerardo.jpg" alt="Gerardo Holgado, manager of Viento 10"></div>
+      <p class="founder__quote reveal">My father was always a dreamer. This hotel is part of that dream, which spreads like an autumn haze across the Guadalquivir valley and makes life on earth more beautiful.</p>
+      <p class="founder__sign-off reveal"><strong>Gerardo Holgado</strong><br>Manager, Hotel Viento 10</p>
+    </section>
+
+    <!-- ============ DESPEDIDA ============ -->
+    <section class="farewell">
+      <img class="farewell__feather farewell__leaf reveal" data-parallax="0.15" src="../assets/img/hotel/img_hoja_ilustracion.png" alt="">
+      <p class="script-title farewell__script reveal" data-parallax="0.05">We look forward to<br>seeing you at Viento 10</p>
+    </section>
+
+    <!-- ============ MÁS SOBRE VIENTO 10 ============ -->
+    <section data-dark class="more">
+      <img class="more__bg" data-parallax="0.1" src="../assets/img/hotel/img_fuente.jpg" alt="Stone fountain with a water spout beside a white wall">
+      <div class="more__inner reveal">
+        <p class="eyebrow more__eyebrow">More about Viento 10</p>
+        <p class="more__text">Discover everyday life in <a href="vivir.html">Life at Viento 10</a>, the room waiting for you<br class="br-desktop"> in <a href="habitaciones.html">Rooms</a> and your first steps through<br class="br-desktop"> <a href="cordoba.html">the city in Córdoba</a>.</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer data-dark class="footer">
+    <div class="footer__claim reveal">
+      <img class="footer__logo" src="../assets/img/home/cordoba/logo_viento10.svg" alt="Viento 10" width="65" height="94">
+      <p class="footer__title">The journey begins as you step through the door.<br>Yours, at Viento 10.</p>
+      <a class="btn btn--outline footer__cta" href="https://direct-book.com/properties/viento10direct?locale=en&amp;items[0][adults]=1&amp;items[0][children]=0&amp;items[0][infants]=0&amp;currency=EUR&amp;trackPage=yes" target="_blank" rel="noopener">Book your stay</a>
+    </div>
+
+    <div class="footer__main">
+      <nav class="footer__col" aria-label="Footer menu">
+        <p class="footer__label">Menu</p>
+        <ul class="footer__menu">
+          <li><a href="hotel.html">The Hotel</a></li>
+          <li><a href="habitaciones.html">Rooms</a></li>
+          <li><a href="vivir.html">Life at Viento 10</a></li>
+          <li><a href="cordoba.html">About Córdoba</a></li>
+          <li><a href="../blog.html">Blog</a></li>
+          <li><a href="contacto.html">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="footer__col" id="contacto">
+        <p class="footer__label">Address</p>
+        <address class="footer__address">
+          <p>Calle Ronquillo Briceño, 10<br>Formerly “Calle del Viento”<br>14002, Córdoba (Spain)</p>
+          <p><a href="mailto:cordoba@hotelviento10.es">cordoba@hotelviento10.es</a><br><a href="tel:+34744655732">+34 744 655 732</a></p>
+        </address>
+      </div>
+
+      <ul class="footer__social">
+        <li><a href="https://api.whatsapp.com/send/?phone=34744655732&amp;text=Hi%21+I%27d+like+to+ask+about...&amp;type=phone_number&amp;app_absent=0" target="_blank" rel="noopener" aria-label="WhatsApp"><img src="../assets/img/home/cordoba/img_whatsapp.svg" alt="" width="50" height="50"></a></li>
+        <li><a href="https://www.instagram.com/viento10hotel/" target="_blank" rel="noopener" aria-label="Instagram"><img src="../assets/img/home/cordoba/img_instagram.svg" alt="" width="50" height="50"></a></li>
+        <li><a href="https://www.facebook.com/hotelviento10cordoba/" target="_blank" rel="noopener" aria-label="Facebook"><img src="../assets/img/home/cordoba/img_facebook.svg" alt="" width="50" height="50"></a></li>
+      </ul>
+    </div>
+
+    <div class="footer__bottom">
+      <p class="footer__michelin"><img src="../assets/img/home/cordoba/img_michelin.png" alt="Michelin Guide badge" width="54" height="60">Hotel recommended<br>by the Michelin Guide</p>
+      <ul class="footer__legal">
+        <li><a href="legal.html#aviso-legal">Legal notice</a></li>
+        <li><a href="legal.html#privacidad">Privacy</a></li>
+        <li><a href="legal.html#cookies">Cookies</a></li>
+      </ul>
+      <p class="footer__copy">© 2026 Hotel Viento 10</p>
+    </div>
+  </footer>
+
+  <script src="../js/main.js?v=2026-12-04a"></script>
+</body>
+</html>

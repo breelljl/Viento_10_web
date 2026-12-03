@@ -45,7 +45,7 @@
 
   // Cambio de idioma: lleva a la misma página en el otro idioma.
   // Las páginas en inglés viven en /en/. Mientras una página no tenga versión inglesa, se abre la Home en inglés.
-  const PAGES = { 'index.html': 'index.html' };   // español → inglés (se amplía al traducir cada página)
+  const PAGES = { 'index.html': 'index.html', 'contacto.html': 'contacto.html', 'legal.html': 'legal.html', 'habitaciones.html': 'habitaciones.html', 'hotel.html': 'hotel.html', 'vivir.html': 'vivir.html', 'cordoba.html': 'cordoba.html' };   // español → inglés (se amplía al traducir cada página)
   const goTo = (code) => {
     const inEn = /\/en\//.test(location.pathname);
     const file = location.pathname.split('/').pop() || 'index.html';
@@ -610,7 +610,9 @@ function arrowCursor(box, go) {
     [...thumbs.children].forEach((t, i) => t.setAttribute('aria-current', i === current));
     thumbs.children[current].scrollIntoView({ block: 'nearest', inline: 'center' });
     const swap = () => {
-      img.alt = `${name.textContent}, foto ${current + 1} de ${photos.length}`;
+      img.alt = document.documentElement.lang === 'en'
+        ? `${name.textContent}, photo ${current + 1} of ${photos.length}`
+        : `${name.textContent}, foto ${current + 1} de ${photos.length}`;
       img.onload = img.onerror = () => {
         // iPad (Safari y Chrome): al pasar de una foto horizontal a una vertical, el navegador
         // no borraba la zona que deja libre y la foto anterior se quedaba "pegada" a los lados.
