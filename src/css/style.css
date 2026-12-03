@@ -396,7 +396,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 
 .welcome { padding: 11vw 0 10vw; }
 
-.collage--welcome { margin: var(--welcome-title-gap) 0 13.5vw; } /* 1er valor: distancia del título a la foto */
+.collage--welcome { margin: 100px 0 13.5vw; } /* 1er valor: distancia del título a la foto */
 .collage__img--pool   { width: 30.2vw;  aspect-ratio: 435 / 291; margin: 12.7vw 0 0 10.8vw; } /* Figma: 435×291, 183px más baja que el libro */
 .collage__img--book   { width: 37.85vw; aspect-ratio: 545 / 363; margin-left: 18.4vw; } /* el libro se queda donde estaba (x 854) */
 
@@ -410,12 +410,12 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 
 
   .collage { flex-direction: column; gap: var(--pair-gap-mobile); padding: 0 var(--gutter-sm); }   /* composición escalonada (Figma móvil) */
-  .collage--welcome { margin: var(--welcome-title-gap-mobile) 0 120px; }   /* 120px hasta el texto «El hotel» */
+  .collage--welcome { margin: 60px 0 120px; }   /* 120px hasta el texto «El hotel» */
   .collage__img--pool { width: var(--pair-narrow-mobile); margin: 0; }                    /* estrecha, a la izquierda */
   .collage__img--book { width: var(--pair-wide-mobile); margin: 0; align-self: flex-end; } /* ancha, a la derecha */
 
   .statement__text { font-size: 1.65rem; }
-  .statement .link-arrow { margin-top: var(--statement-link-gap-mobile); }
+  .statement .link-arrow { margin-top: 24px; }   /* móvil: espacio entre el texto y su enlace («Descubre el hotel»…) */
 
   .collage--hotel { margin-top: 120px; }         /* 120px desde «Descubre el hotel» */
   .collage__img--stairs { width: var(--pair-wide-mobile); margin: 0; aspect-ratio: 306 / 196; }                     /* ancha, a la izquierda */
@@ -454,7 +454,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   align-items: center;
   min-height: 100vh;
   min-height: var(--screen-h);              /* en móvil, sin contar la barra del navegador */
-  padding-bottom: var(--rooms-text-up);   /* sube el texto respecto al centro de la pantalla */
+  padding-bottom: 12vh;   /* sube el texto respecto al centro de la pantalla */
   /* Se queda quieto (no sube ni se oscurece): el pase de habitaciones lo tapa al subir
      y el texto se funde mientras tanto (--rooms-cover lo pone main.js) */
   position: sticky;
@@ -544,7 +544,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .rooms__names-track {
   display: flex;
   align-items: center; /* los nombres de una línea quedan centrados respecto a los de dos */
-  gap: var(--rooms-names-gap);
+  gap: clamp(500px, 24vw, 600px);   /* separación entre nombres: controla cuánto asoman los vecinos */
   width: max-content;
   transition: transform var(--rooms-text-move) var(--ease-names);
 }
@@ -598,7 +598,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 /* ---------- Habitaciones · móvil ---------- */
 @media (max-width: 767px) {
   .rooms__slider { height: var(--screen-h-full); }
-  .rooms__count { top: 90px; bottom: auto; left: 50%; right: auto; transform: translateX(-50%); font-size: 1rem; } /* 16px; antes 13px */ /* móvil: sigue arriba en el centro (abajo chocaría con el enlace) */
+  .rooms__count { top: 90px; bottom: auto; left: 50%; right: auto; transform: translateX(-50%); font-size: 1rem; } /* 16px */ /* móvil: sigue arriba en el centro (abajo chocaría con el enlace) */
   :root { --fs-room-name: 1.625rem; --fs-room-details: .875rem; } /* 26px y 14px */
   /* Si el nombre no cabe dejando 40px a cada lado, pasa a dos líneas */
   .rooms__names-track a { white-space: normal; max-width: calc(100vw - 80px); }
@@ -674,7 +674,6 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 
 /* Saltos de línea solo para escritorio: en móvil el texto fluye libre */
 @media (max-width: 767px) { .br-desktop { display: none; } }
-@media (min-width: 768px) { .br-mobile { display: none; } }   /* salto de línea solo en móvil */
 
 /* ==========================================================
    SECCIÓN · TESTIMONIOS
@@ -748,7 +747,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   font-weight: 100;                /* Figma: 250 → Canela Thin */
   font-size: var(--fs-entradilla);
   line-height: 1.3;
-  color: var(--c-green-800);  max-width: var(--reviews-max);   /* líneas no demasiado largas para leer bien */
+  color: var(--c-green-800);  max-width: 1000px;   /* líneas no demasiado largas para leer bien */
 }
 /* Línea: tramo grueso oscuro que avanza sobre una línea fina clara */
 .testimonial__line {
@@ -794,7 +793,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 
 @media (max-width: 767px) {
   .hero ~ section.testimonials { padding: 80px var(--gutter-sm) 80px; }
-  .testimonials__deco { top: var(--reviews-deco-top-mobile); right: 0; width: 60vw; }
+  .testimonials__deco { top: 140px; right: 0; width: 60vw; }   /* móvil · opiniones: altura de los dientes de león desde arriba de la sección; más alto = más cerca de la cita */
   .testimonials__title { font-size: 2rem; }
   .testimonials__slider { margin-top: 56px; }
   .testimonial__line { margin: 32px 0 28px; }
@@ -824,7 +823,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 }
 
 @media (max-width: 767px) {
-  .city__content { top: var(--city-text-top-mobile); }
+  .city__content { top: 100px; }   /* móvil: distancia del texto «Sobre Córdoba» al borde superior de su foto */
   .city__title { font-size: 1.75rem; margin-bottom: 32px; }
 }
 
@@ -921,12 +920,12 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
    margen lateral --footer-side-mobile y aire vertical --footer-block-mobile */
 @media (max-width: 767px) {
   .footer__claim { padding: 120px var(--gutter-sm); }
-  .footer__logo { width: 65px; }   /* como en escritorio; antes 52px */
+  .footer__logo { width: 65px; }   /* como en escritorio */
   .footer__title { font-size: 1.75rem; }
   .footer__main,
   .footer__bottom { grid-template-columns: 1fr; gap: 0; padding: 0; }
   .footer .footer__main > *,
-  .footer .footer__bottom > * { padding: var(--footer-block-mobile) var(--footer-side-mobile); }
+  .footer .footer__bottom > * { padding: var(--footer-block-mobile) 60px; }   /* móvil · footer: margen a izquierda y derecha del contenido */
   .footer__main > .footer__col:first-child { border-bottom: 1px solid rgba(223, 224, 195, .2); } /* línea entre Menú y Dirección */
   .footer__menu { line-height: 1.8; }                       /* 43px entre opciones */
   .footer__address { font-size: 1.25rem; line-height: 1.5; } /* 20px */
@@ -934,7 +933,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   #contacto { padding-bottom: 0; }                          /* redes en el mismo bloque que la dirección */
   .footer__social { gap: 20px; margin-top: 0 !important; }
   .footer__michelin { border-bottom: 1px solid rgba(223, 224, 195, .2); }
-  .footer__michelin img { width: 54px; }   /* como en escritorio; antes 68px */
+  .footer__michelin img { width: 54px; }   /* como en escritorio */
   /* Aviso legal, Privacidad y Cookies en una línea, bajo la línea de Michelin; el © en la línea de abajo */
   .footer .footer__legal { flex-direction: row; flex-wrap: wrap; gap: 12px 24px; padding-bottom: 16px; }
   .footer .footer__copy { padding-top: 0; padding-bottom: 60px; }
@@ -966,7 +965,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   .hero__title { padding: 0 var(--gutter-sm); }   /* tamaño: --fs-page-title (móvil) en tokens.css */
 }
 @media (max-width: 767px), (max-width: 1023px) and (orientation: portrait) {
-  .hero__title { position: relative; top: calc(-1 * var(--hero-title-lift)); }   /* equilibrado entre el logo y la frase de abajo */
+  .hero__title { position: relative; top: calc(-1 * 75px); }   /* equilibrado entre el logo y la frase de abajo */
 }
 
 /* ---------- Página Habitaciones · texto de entrada ---------- */
@@ -977,7 +976,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 
 /* ---------- Página Habitaciones · listado ----------
    Medidas del Figma de 1440: foto 1125×670, márgenes laterales 156px, 200px entre habitaciones */
-.room-list { padding: 0 var(--gutter) var(--room-list-end); } /* espacio hasta la foto de la camarera (padding, no margin) */
+.room-list { padding: 0 var(--gutter) 16.25rem; } /* espacio hasta la foto de la camarera (padding, no margin) */
 .room-card {
   max-width: var(--room-max);                 /* no crece más allá del diseño; centrada */
   margin: 0 auto 9.375rem;                    /* 150px hasta la siguiente */
@@ -1034,9 +1033,9 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .room-card__info { max-width: 620px; }
 /* Línea de datos sobre la descripción: «Detalles. 2 personas • Cama…» */
 .room-card__details {
-  margin: 0 0 var(--room-details-gap);
+  margin: 0 0 8px;   /* espacio entre la línea «Detalles.» y la descripción */
   font-size: .875rem;                         /* 14px, como la descripción */
-  font-weight: var(--room-details-weight);
+  font-weight: 500;                           /* Gotham Medium */
   letter-spacing: .02em;
   color: var(--c-olive-dark);
 }
@@ -1045,7 +1044,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   position: absolute;
   z-index: 1;                                 /* por encima del velo */
   left: 50%;
-  bottom: var(--room-gallery-bottom);
+  bottom: 80px;   /* distancia de «Ver galería» al borde inferior de la foto (escritorio) */
   transform: translateX(-50%);
   color: var(--c-white);
 }
@@ -1081,7 +1080,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   .room-list { padding: 0 var(--gutter-sm) 100px; }
   .room-card { margin-bottom: 100px; }
   .room-card__name { font-size: 1.5rem; }
-  .room-card__media { aspect-ratio: 4 / 5; }   /* móvil: vertical (antes 4/3) */
+  .room-card__media { aspect-ratio: 4 / 5; }   /* móvil: vertical */
   .room-card__gallery { bottom: 40px; }
   .room-card__foot { flex-direction: column; gap: 25px; margin-top: 25px; }
 }
@@ -1272,7 +1271,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 @media (max-width: 767px) {
   .faq { padding-bottom: 0; }
   .farewell { padding: 100px var(--gutter-sm); }
-  .farewell__feather { width: var(--leaf-size-mobile); }   /* móvil: pluma del mismo tamaño que la hoja (antes 80px) */
+  .farewell__feather { width: var(--leaf-size-mobile); }   /* móvil: pluma del mismo tamaño que la hoja */
   .more { min-height: 450px; padding: 80px var(--gutter-sm); }
 }
 
@@ -1390,15 +1389,15 @@ html:has(body.no-scroll) { overflow: hidden; } /* Safari: si no, la página de d
 @media (max-width: 767px) {
   /* Móvil: «Cerrar» centrado arriba, nombre debajo, foto centrada entre el nombre y las miniaturas
      (el mismo espacio arriba y abajo, sea el nombre de una o dos líneas) y miniaturas abajo */
-  .gallery[open] { display: flex; flex-direction: column; align-items: stretch; gap: var(--gallery-m-min-gap); padding: var(--gallery-m-head-top) var(--gutter-sm) var(--gallery-m-thumbs-bottom); }
-  .gallery__close { top: var(--gallery-m-close-top); left: 50%; right: auto; translate: -50% 0; }
+  .gallery[open] { display: flex; flex-direction: column; align-items: stretch; gap: 40px; padding: 95px var(--gutter-sm) 36px; }   /* nombre de la habitación desde arriba */
+  .gallery__close { top: 45px; left: 50%; right: auto; translate: -50% 0; }   /* «Cerrar» desde arriba */
   .gallery__head { position: static; }
   .gallery__name { font-size: 1.25rem; }
   .gallery__details { display: none; }   /* móvil: solo el nombre, sin datos */
   .gallery__stage { position: relative; flex: 1 1 0; width: 100%; }
   .gallery__img { position: absolute; inset: 0; margin: auto; max-width: 100%; max-height: 100%; } /* la foto entera, centrada en el hueco */
   .gallery__thumbs { position: static; flex: none; justify-content: flex-start; }
-  .gallery__thumbs img { height: var(--gallery-m-thumb-h); }
+  .gallery__thumbs img { height: 50px; }   /* alto de las miniaturas */
   .gallery__nav { display: none; }           /* en móvil se desliza con el dedo */
 }
 
@@ -1484,7 +1483,7 @@ html:has(body.no-scroll) { overflow: hidden; } /* Safari: si no, la página de d
 
 @media (max-width: 767px), (max-width: 1023px) and (orientation: portrait) {   /* móvil y tableta en vertical: ladillo encima y texto debajo */
   .care { padding: 0 var(--gutter-sm) 100px; }
-  .care__media { aspect-ratio: 810 / 1200; }   /* vertical, la proporción de img_salon_movil.jpg (antes 4/3 horizontal) */
+  .care__media { aspect-ratio: 810 / 1200; }   /* vertical, la proporción de img_salon_movil.jpg */
   .care__body { flex-direction: column; gap: 20px; margin-top: 40px; } /* 40px entre foto y ladillo, 20px entre ladillo y texto */
   .care__text { flex-basis: auto; }      /* mismo motivo: el ancho de escritorio (665px) no debe volverse alto en columna */
   .care__text .care__lead { margin-bottom: 30px; }
@@ -1519,7 +1518,7 @@ html:has(body.no-scroll) { overflow: hidden; } /* Safari: si no, la página de d
 
 @media (max-width: 767px), (max-width: 1023px) and (orientation: portrait) {   /* móvil y tableta en vertical: ladillo encima y texto debajo */
   .story { padding-bottom: 100px; }
-  .story__media { aspect-ratio: 904 / 1335; }   /* móvil: vertical, proporción de img_pasillo_movil.jpg (antes 4/3) */
+  .story__media { aspect-ratio: 904 / 1335; }   /* móvil: vertical, proporción de img_pasillo_movil.jpg */
   .story__body { margin-top: 40px; padding: 0 var(--gutter-sm); }
   .story__text p { font-size: var(--fs-body-tablet); line-height: var(--lh-body-tablet); }
 }
@@ -1657,7 +1656,7 @@ html:has(body.no-scroll) { overflow: hidden; } /* Safari: si no, la página de d
 
 @media (max-width: 767px) {
   /* Móvil: fotos al 78% en zigzag (izquierda · derecha · izquierda) */
-  .street { flex-direction: column; gap: var(--street-m-gap); padding: 0 var(--gutter-sm) 100px; }
+  .street { flex-direction: column; gap: 90px; padding: 0 var(--gutter-sm) 100px; }   /* espacio entre una foto con su pie y la siguiente */
   .street__item { width: var(--street-m-width); }
   .street__item--low,
   .street__item--wide { width: var(--street-m-width); margin: 0; }
@@ -1684,8 +1683,8 @@ html:has(body.no-scroll) { overflow: hidden; } /* Safari: si no, la página de d
 .founder__sign-off strong { font-weight: 500; }
 
 /* Hojas de El hotel: mismo bloque que la pluma, a su tamaño de Figma (140px) */
-.farewell__leaf { width: 140px; margin-bottom: var(--leaf-gap); } /* distancia hoja → «Te esperamos en Viento 10» */
-@media (max-width: 767px) { .farewell__leaf { width: var(--leaf-size-mobile); margin-bottom: var(--leaf-gap-mobile); } }
+.farewell__leaf { width: 140px; margin-bottom: 20px; } /* distancia hoja → «Te esperamos en Viento 10» */
+@media (max-width: 767px) { .farewell__leaf { width: var(--leaf-size-mobile); margin-bottom: 0px; } }   /* móvil: espacio entre la hoja y el texto de debajo (escritorio: --leaf-gap) */
 
 /* ==========================================================
    VIVIR VIENTO 10
@@ -1704,9 +1703,7 @@ html:has(body.no-scroll) { overflow: hidden; } /* Safari: si no, la página de d
 .feature__text p + p { margin-top: 1.7em; }
 /* Frase manuscrita entre secciones */
 .vivir-script { padding: 0 var(--gutter-sm) 17.5rem; text-align: center; }
-.vivir-script--above { padding: var(--vivir-script-top) var(--gutter-sm) var(--vivir-script-gap); } /* «Luz de mañana…»: centrada, en una línea, justo encima del pase de fotos */
-/* Foto a todo el ancho de la pantalla, sin esquinas */
-.wide-photo img { display: block; width: 100%; height: auto; }
+.vivir-script--above { padding: 0rem var(--gutter-sm) 2.375rem; } /* «Luz de mañana…»: centrada, en una línea, justo encima del pase de fotos */
 /* Pase de fotos de Vivir Viento 10: a todo el ancho, fundido entre fotos como el de habitaciones.
    Alto de la pantalla (como el pase de habitaciones); botón redondo de 94px a 95px del borde derecho, centrado en alto */
 .slider {
@@ -1714,7 +1711,7 @@ html:has(body.no-scroll) { overflow: hidden; } /* Safari: si no, la página de d
   height: 100vh;                              /* ocupa el alto de la pantalla, como el pase de habitaciones */
   height: var(--screen-h-full);                        /* iPad y móvil: alto visible con la barra del navegador ya oculta */
   min-height: 560px;
-  margin-bottom: var(--slider-after);
+  margin-bottom: 13.75rem;   /* Vivir Viento 10 · espacio bajo el pase de fotos hasta el hammam (220px) */
   overflow: hidden;
   color: var(--c-white);
   touch-action: pan-y;                        /* deja deslizar en horizontal sin bloquear el scroll */
@@ -1730,9 +1727,9 @@ html:has(body.no-scroll) { overflow: hidden; } /* Safari: si no, la página de d
 }
 .slider__slide.is-active { opacity: 1; }
 /* Contador: mismo estilo y sitio que el del pase de habitaciones; la línea dura --slider-autoplay */
-.slider__count { top: auto; left: auto; transform: none; bottom: calc(var(--rooms-cta-bottom) + 6px); right: var(--edge); } /* Vivir: abajo a la derecha */
+.slider__count { top: auto; left: auto; transform: none; bottom: calc(70px + 6px); right: var(--edge); } /* Vivir: abajo a la derecha */
 @media (max-width: 1199px) { :is(.slider, .rooms__slider) .slider__count { top: 40px; bottom: auto; left: 50%; right: auto; transform: translateX(-50%); } }   /* móvil y tableta · Vivir: arriba, a 40px del borde de la foto */
-@media (min-width: 768px) and (max-width: 1199px) { :is(.slider, .rooms__slider) .slider__count { top: var(--slider-count-top-tablet); } }
+@media (min-width: 768px) and (max-width: 1199px) { :is(.slider, .rooms__slider) .slider__count { top: 220px; } }   /* tableta: distancia del contador del pase (Vivir) al borde superior de la foto */
 .rooms__slider .slider__count { top: var(--rooms-count-top); bottom: auto; left: 50%; right: auto; transform: translateX(-50%); }   /* Home · habitaciones: arriba en el centro, a --rooms-count-top de la foto, en todas las versiones */
 @media (min-width: 1200px) { .slider .slider__count { top: var(--rooms-count-top); bottom: auto; left: 50%; right: auto; transform: translateX(-50%); } }   /* escritorio · Vivir: arriba en el centro, como el de habitaciones */
 .slider .rooms__progress.is-running span { animation-duration: var(--slider-autoplay); }
@@ -1799,7 +1796,7 @@ html:has(body.no-scroll) { overflow: hidden; } /* Safari: si no, la página de d
   .feature--offset .feature__media,
   .feature--offset .feature__body { margin-left: 0; }
   .feature__text { flex-basis: auto; }   /* en columna, los 550px de ancho del escritorio se volvían 550px de alto vacío bajo el texto */
-  section.pair { padding-top: var(--pair-top-tablet); padding-bottom: var(--pair-bottom-tablet); }
+  section.pair { padding-top: 80px; padding-bottom: 120px; }   /* tableta en vertical (Vivir): aire encima de cada pareja de fotos (escritorio 150px) */
 }
 /* Enlace dentro de un párrafo */
 .text-link { text-decoration: underline; text-underline-offset: 3px; transition: opacity .3s var(--ease); }
@@ -1838,7 +1835,7 @@ html:has(body.no-scroll) { overflow: hidden; } /* Safari: si no, la página de d
   .pair__item:first-child:not(:only-child) { width: var(--pair-narrow-mobile) !important; }
   .pair__item:nth-child(2) { width: var(--pair-wide-mobile) !important; align-self: flex-end; }
   .pair__item--mid:first-child:not(:only-child) { width: var(--pair-wide-mobile) !important; }      /* «Toallas frescas»: la ancha va primero */
-  .pair__item--mid + .pair__item { width: var(--pair-tall-mobile) !important; }    /* y el baño, vertical, a la derecha */
+  .pair__item--mid + .pair__item { width: 61% !important; }    /* y el baño, vertical, a la derecha */
   .pair--inset { padding-right: var(--gutter-sm); }
 }
 
@@ -1852,7 +1849,7 @@ body.page-cream { background: var(--c-bg); }
 .guide__intro {
   max-width: 920px;
   margin: 0 auto;
-  padding: var(--guide-top) var(--edge) 4.375rem;       /* --guide-top arriba (antes 300px) · 70px abajo · a los lados el margen fijo (la caja ya se centra sola) */
+  padding: 12.5rem var(--edge) 4.375rem;       /* --guide-top arriba · 70px abajo · a los lados el margen fijo (la caja ya se centra sola) */
   text-align: center;
 }
 .guide__title {
@@ -1916,7 +1913,7 @@ body.page-cream { background: var(--c-bg); }
   font-size: var(--fs-lead);
   line-height: 1.2;
 }
-.route__map { display: block; width: calc(78.5 * var(--u)); max-width: 1130px; height: auto; margin: var(--route-map-gap) auto 0; } /* 1130px a 1440 · bajo el titular · centrado */
+.route__map { display: block; width: calc(78.5 * var(--u)); max-width: 1130px; height: auto; margin: 250px auto 0; } /* 1130px a 1440 · bajo el titular · centrado */
 /* La página se detiene con la frase y el mapa arriba; main.js calcula --route-stick */
 .route__sticky { position: sticky; top: calc(-1 * var(--route-stick, 0px)); }
 .route__pin { height: var(--route-pin); }
@@ -1944,14 +1941,12 @@ body.page-cream { background: var(--c-bg); }
 .guide__contact:hover { opacity: .7; }
 .guide__contact .eyebrow { display: block; color: inherit; }
 
-.guide__strip { padding-bottom: 0; }   /* el aire hasta la hoja lo pone .farewell, como en El hotel (antes 100px de más) */
-@media (max-width: 767px) { .guide__strip .strip { margin-bottom: 0; } }   /* móvil: sin los 80px del carrusel; queda igual que en El hotel */
 
 
 @media (max-width: 1023px) {
   .guide__grid { grid-template-columns: minmax(0, 1fr); padding: 0 var(--gutter-sm) 100px; }
   .guide__grid > *, .guide__aside--right, .guide__aside--left { grid-column: 1; grid-row: auto; margin-top: 40px; }
-  .guide__aside { justify-self: center; max-width: var(--guide-note-max); text-align: center; } /* notas (40°C, salmorejo): estrechas y centradas, como en el diseño de móvil */
+  .guide__aside { justify-self: center; max-width: 330px; text-align: center; } /* notas (40°C, salmorejo): estrechas y centradas, como en el diseño de móvil */
   .guide__figure:not(.guide__figure--inline) { margin-bottom: 0; } /* 40px entre foto y ladillo */
   .guide__text { margin-top: 20px; }                                 /* 20px entre ladillo y texto */
   .route__inner { padding: 80px var(--gutter-sm) 0; }
@@ -2070,7 +2065,6 @@ body.menu-open :is(.header__meta, .header__lang) { transition-delay: 0s; }
 /* El logo de la cabecera se queda quieto sobre el menú, como Reservar y Menú (sin animación);
    sobre el verde del menú siempre en su versión clara */
 :is(body.menu-open, body.menu-closing) .hero__logo img { content: url("../assets/img/home/slider_hero/logo-viento.svg"); } /* también mientras la cortina se va */
-.menu__logo { display: none; }                 /* el menú ya no lleva logo propio: se ve el de la cabecera */
 
 /* Etiquetas: suben desde una línea invisible (corte), una detrás de otra */
 .menu__nav a { display: block; overflow: hidden; }
@@ -2084,19 +2078,19 @@ body.menu-open .menu__nav a span {
   transition-delay: calc(var(--menu-time) + var(--i) * var(--menu-stagger));
 }
 /* Logo, redes e imagen: fundido con un sutil deslizamiento, después de las etiquetas */
-.menu__logo, .menu__lang, .menu__contact, .menu__social, .menu__media {
+.menu__lang, .menu__contact, .menu__social, .menu__media {
   opacity: 0;
   transform: translateY(var(--reveal-distance));
   transition: opacity var(--menu-text-time) var(--ease), transform var(--menu-text-time) var(--ease);
 }
-body.menu-open :is(.menu__logo, .menu__lang, .menu__contact, .menu__social, .menu__media) {
+body.menu-open :is(.menu__lang, .menu__contact, .menu__social, .menu__media) {
   opacity: 1;
   transform: none;
   transition-delay: calc(var(--menu-time) + 6 * var(--menu-stagger));
 }
 /* Al pulsar una etiqueta del menú: el contenido se va igual que al pulsar Cerrar, antes de bajar la cortina */
 body.menu-leaving .menu__nav a span { translate: 0 100%; transition-delay: 0s; }
-body.menu-leaving :is(.menu__logo, .menu__lang, .menu__contact, .menu__social, .menu__media) {
+body.menu-leaving :is(.menu__lang, .menu__contact, .menu__social, .menu__media) {
   opacity: 0;
   transform: translateY(var(--reveal-distance));
   transition-delay: 0s;
@@ -2129,9 +2123,7 @@ body.menu-open .menu__col::after {
   transition: scale var(--menu-line-time) var(--ease) var(--menu-time);
 }
 body.menu-leaving .menu__col::after { scale: 1 0; transition-delay: 0s; }
-.menu__logo { position: absolute; top: 55px; }
 .menu__lang { display: none; }                 /* el idioma del menú solo se ve en móvil */
-.menu__logo img { display: block; width: 150px; height: auto; }
 .menu__nav {
   display: flex;
   flex-direction: column;
@@ -2195,7 +2187,6 @@ body.menu-leaving .menu__col::after { scale: 1 0; transition-delay: 0s; }
   .menu__col { width: 100%; }
   .menu__col::after { display: none; }
   .menu__media { display: none; }
-  .menu__logo { top: 25px; }
   .menu__nav a { font-size: 2rem; }
   /* Etiquetas, contacto e iconos en columna, centrados y sin solaparse; abajo queda sitio para Reservar/Cerrar */
   /* Etiquetas en el centro exacto de la pantalla; debajo, el mismo espacio entre etiquetas → contacto →
@@ -2210,7 +2201,7 @@ body.menu-leaving .menu__col::after { scale: 1 0; transition-delay: 0s; }
   .menu__contact { grid-row: 6; position: static; margin: 0; gap: 2px; }   /* email y teléfono en el sitio de las redes · separados: cómodos de pulsar */
   .menu__contact a { padding: 6px 0; font-size: 1rem; }   /* correo y teléfono: 16px */
   .menu__social { display: none; }             /* móvil: sin redes sociales en el menú */
-  /* Idioma bajo el logo: ES · EN, el elegido resaltado */
+  /* Idioma bajo el logo: ES · EN, el elegido subrayado */
   .menu__lang { display: flex; grid-row: 1; align-self: center; gap: 4px; margin: 0; padding: 0; list-style: none; } /* en el hueco entre el logo y las etiquetas, centrado */
   .menu__lang button {
     min-width: 44px;                            /* zona cómoda para el dedo */
@@ -2283,7 +2274,7 @@ html.is-loading body { background: transparent; }
   text-align: center;
   color: var(--c-loader-mark);
   opacity: 0;
-  transform: translateY(var(--loader-mark-distance));
+  transform: translateY(15px);   /* cuánto sube el texto mientras aparece */
   transition: opacity var(--loader-mark-fade) var(--ease), transform var(--loader-mark-fade) var(--ease);
 }
 .loader.is-mark .loader__text { opacity: 1; transform: none; transition-delay: var(--loader-draw); }
@@ -2309,7 +2300,7 @@ html.is-loading body { background: transparent; }
   z-index: 18;                                /* por debajo del menú (19): lo tapa al abrirse */
   display: flex;
   align-items: center;
-  height: var(--booking-h);
+  height: 70px;   /* alto de la barra de reserva fija */
   background: var(--c-olive-dark);  /* mismo verde que el footer y el botón Reservar (#404219) */
   color: var(--c-on-dark);
   font-family: var(--f-sans);
@@ -2382,7 +2373,7 @@ html.is-loading body { background: transparent; }
 .booking__panel {
   position: absolute;
   left: -6px;
-  bottom: calc(100% + var(--booking-panel-gap)); /* separado de la barra */
+  bottom: calc(100% + 40px); /* separado de la barra */
   width: 290px;
   padding: 22px 24px 25px;
   border-radius: var(--radius);
@@ -2459,7 +2450,7 @@ html.is-loading body { background: transparent; }
    main.js pone .is-entering en <html> al abrir la cortina
    ========================================================== */
 @keyframes enter-zoom { from { scale: var(--enter-zoom); } }
-@keyframes enter-fade { from { opacity: 0; translate: 0 var(--enter-distance); } }
+@keyframes enter-fade { from { opacity: 0; translate: 0 20px; } }   /* cuánto suben al aparecer */
 .is-entering .hero__slides {
   animation: enter-zoom var(--enter-zoom-time) var(--ease) var(--enter-delay) backwards;
 }
@@ -2493,7 +2484,6 @@ html.is-loading body { background: transparent; }
   .header__lang { right: calc(var(--edge) + 238px * var(--laptop-scale) + 32px); }
 
   /* Menú: las etiquetas y el contacto ya bajan con los textos; aquí, logo, iconos, foto y márgenes */
-  .menu__logo img { width: calc(150px * var(--laptop-scale)); }
   .menu__col::after { top: calc(87px * var(--laptop-scale)); bottom: calc(87px * var(--laptop-scale)); }
   .menu__contact { top: calc(50% + 11.25rem + min(50px, 5vh)); }   /* más cerca de las etiquetas: deja sitio a los iconos */
   .menu__social { bottom: min(40px, 4.5vh); gap: min(16px, 2vh); }
@@ -2554,7 +2544,7 @@ html.is-loading body { background: transparent; }
 /* Móvil · antetítulos: mismo espacio hasta el texto de debajo en todas las páginas (--eyebrow-gap-mobile) */
 @media (max-width: 767px) {
   .eyebrow:not(.testimonial .eyebrow, .guide__contact .eyebrow) { margin-bottom: 0 !important; }
-  .eyebrow:not(.testimonial .eyebrow, .guide__contact .eyebrow) + * { margin-top: var(--eyebrow-gap-mobile) !important; }
+  .eyebrow:not(.testimonial .eyebrow, .guide__contact .eyebrow) + * { margin-top: 10px !important; }   /* móvil: espacio entre el antetítulo y el texto de debajo */
 }
 
 
@@ -2571,7 +2561,7 @@ html.is-loading body { background: transparent; }
 @media (min-width: 768px) and (max-width: 1199px) { .experience__text { margin: 40px 0 0; max-width: var(--statement-max-tablet); } .experience__title { font-size: var(--fs-statement-tablet); } }   /* titular al mismo tamaño que «Un hotel en el centro histórico…» */
 
 /* Tableta: menos espacio debajo de Testimonios */
-@media (min-width: 768px) and (max-width: 1199px) { .hero ~ section.testimonials { padding-bottom: var(--reviews-bottom-tablet); } }
+@media (min-width: 768px) and (max-width: 1199px) { .hero ~ section.testimonials { padding-bottom: 120px; } }   /* tableta: espacio debajo de Testimonios (escritorio 260px) */
 
 /* Tableta: nombres de las habitaciones del pase a 26px, como en el móvil (y con el mismo token que los textos centrados) */
 @media (min-width: 768px) and (max-width: 1199px) { .rooms__names-track a { font-size: var(--fs-statement-tablet); } }
@@ -2579,22 +2569,22 @@ html.is-loading body { background: transparent; }
 /* Tableta y escritorio · antetítulos: mismo espacio hasta el texto de debajo en todas las páginas (--eyebrow-gap) */
 @media (min-width: 768px) {
   .eyebrow:not(.testimonial .eyebrow, .guide__contact .eyebrow) { margin-bottom: 0 !important; }
-  .eyebrow:not(.testimonial .eyebrow, .guide__contact .eyebrow) + * { margin-top: var(--eyebrow-gap) !important; }
+  .eyebrow:not(.testimonial .eyebrow, .guide__contact .eyebrow) + * { margin-top: 10px !important; }   /* tableta y escritorio: espacio entre el antetítulo y el texto de debajo */
 }
 
 /* Tableta en vertical: Reservar y Menú abajo como en el móvil, pero con ancho propio y centrados (no de borde a borde) */
 @media (min-width: 768px) and (max-width: 1023px) and (orientation: portrait) {
-  .header__actions { left: 0; right: 0; width: var(--actions-width-tablet); margin: 0 auto; bottom: 40px; }
+  .header__actions { left: 0; right: 0; width: 440px; margin: 0 auto; bottom: 40px; }   /* tableta en vertical: ancho de los botones Reservar + Menú (abajo, centrados) */
 }
 
 /* Tableta: menos espacio arriba y abajo del texto de entrada de cada página */
-@media (min-width: 768px) and (max-width: 1199px) { .page-intro:not(.page-intro--team) { padding: var(--intro-pad-tablet) 0; } }
+@media (min-width: 768px) and (max-width: 1199px) { .page-intro:not(.page-intro--team) { padding: 120px 0; } }   /* tableta: espacio arriba y abajo del texto de entrada de cada página (escritorio 200px, móvil 100px) */
 
 /* Tableta en vertical · galería: foto más ancha (40px a los lados), sin flechas (se desliza con el dedo) */
 @media (min-width: 768px) and (max-width: 1023px) and (orientation: portrait) {
   /* como en móvil: «Cerrar» centrado arriba, nombre y datos debajo, foto en el hueco libre */
-  .gallery__close { top: var(--gallery-t-close-top); left: 50%; right: auto; translate: -50% 0; }
-  .gallery__head { top: var(--gallery-t-head-top); left: 40px; right: 40px; }
+  .gallery__close { top: 50px; left: 50%; right: auto; translate: -50% 0; }   /* «Cerrar» desde arriba */
+  .gallery__head { top: 105px; left: 40px; right: 40px; }   /* nombre de la habitación desde arriba */
   .gallery__details { display: block; margin-top: 10px; font-size: 1rem; letter-spacing: .02em; text-transform: none; }
   .gallery__stage { top: var(--gallery-t-stage-top); left: 40px; right: 40px; }
   .gallery__img { max-width: calc(100vw - 80px); max-height: calc(var(--screen-h) - var(--gallery-t-stage-top) - 125px); }
@@ -2614,10 +2604,10 @@ html.is-loading body { background: transparent; }
 
 /* Sobre Córdoba · tableta en vertical: márgenes de la retícula y tamaños de texto como en El hotel */
 @media (min-width: 768px) and (max-width: 1023px) and (orientation: portrait) {
-  .guide__intro { padding-top: var(--guide-top-tablet); }
+  .guide__intro { padding-top: 191px; }   /* tableta en vertical (Sobre Córdoba): del borde de arriba al antetítulo; deja 120px bajo el logo (que acaba a 71px) */
   .guide__intro:not(.contact__intro) { padding-bottom: 0; /* solo los 40px que la foto ya trae encima: 40px entre texto y foto */ padding-left: var(--edge); padding-right: var(--edge); max-width: none; }
   .guide__title { font-size: var(--fs-statement-tablet); }   /* 26px, como los demás titulares grandes */
-  .guide__lead { font-size: var(--fs-lead-tablet); max-width: var(--guide-lead-max-tablet); margin-inline: auto; text-wrap: balance; }   /* 24px; más ancha que la foto */
+  .guide__lead { font-size: var(--fs-lead-tablet); max-width: 600px; margin-inline: auto; text-wrap: balance; }   /* 24px; más ancha que la foto */
   .guide__grid { padding-left: var(--text-side-tablet); padding-right: var(--text-side-tablet); }
   .guide__text p, .guide__list li { font-size: var(--fs-body-tablet); }   /* 14px */
   .guide__contact { width: calc(100% - 2 * var(--text-side-tablet)); }
@@ -2662,11 +2652,11 @@ html.is-loading body { background: transparent; }
    BLOG · listado de artículos en tarjetas (3 columnas escritorio, 2 tableta, 1 móvil)
    ========================================================================== */
 .blog__list { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--blog-gap-x); padding: 0 var(--gutter) 12.5rem; border-top: 0; }
-.post-card { display: flex; flex-direction: column; background: var(--blog-card-bg); border-radius: var(--radius); overflow: hidden; color: var(--blog-card-text); text-decoration: none; }   /* toda la tarjeta es el enlace */
-.post-card__media { position: relative; aspect-ratio: var(--blog-img-ratio); overflow: hidden; background: var(--c-ph); }
+.post-card { display: flex; flex-direction: column; background: var(--c-cream); border-radius: var(--radius); overflow: hidden; color: var(--c-olive-dark); text-decoration: none; }   /* toda la tarjeta es el enlace */
+.post-card__media { position: relative; aspect-ratio: 3 / 2; overflow: hidden; background: var(--c-ph); }   /* proporción de la foto de cada tarjeta */
 .post-card__img { width: 100%; height: 100%; object-fit: cover; transition: transform var(--blog-zoom-time) ease; }
 .post-card:hover .post-card__img { transform: scale(var(--blog-zoom)); }   /* la foto se acerca un poco al pasar por la tarjeta */
-.post-card__body { display: flex; flex-direction: column; flex: 1; padding: var(--blog-pad); }
+.post-card__body { display: flex; flex-direction: column; flex: 1; padding: 32px; }   /* relleno interior de la tarjeta */
 .post-card__title { margin: 0; font-family: var(--f-serif); font-weight: 400; font-size: var(--fs-blog-title); line-height: 1.2; color: inherit; }
 .post-card__text { margin: 16px 0 0; font-size: var(--fs-body-tablet); line-height: var(--lh-body); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: var(--blog-lines); overflow: hidden; }   /* resumen cortado a unas líneas */
 @media (max-width: 1199px) {
@@ -2685,25 +2675,25 @@ html.is-loading body { background: transparent; }
 sup { font-size: .65em; line-height: 0; vertical-align: .55em; }
 /* Pie: «Aviso legal · Privacidad · Cookies» con un punto medio entre enlaces */
 /* Pie: botón «Reserva tu estancia» bajo el lema, en crema sobre el verde oscuro */
-.footer__cta { margin-top: var(--footer-cta-gap); border-color: var(--c-on-dark); color: var(--c-on-dark); }
+.footer__cta { margin-top: 40px; border-color: var(--c-on-dark); color: var(--c-on-dark); }   /* pie: espacio entre el lema y el botón «Reserva tu estancia» */
 .footer__cta:hover { background: var(--c-on-dark); color: var(--c-olive-dark); }
 
 /* ==========================================================================
    SOBRE CÓRDOBA · «Del blog»: carrusel de artículos con la tarjeta del centro más grande
    ========================================================================== */
-.reads { padding: var(--reads-pad) 0 var(--reads-pad-bottom); text-align: center; overflow: hidden; }
+.reads { padding: var(--reads-pad) 0 var(--reads-pad); text-align: center; overflow: hidden; }   /* espacio debajo del bloque, hasta «Más sobre Viento 10»: igual que el de arriba */
 .reads__head { padding: 0 var(--edge); }
 .reads__heading { margin: 0; font-family: var(--f-serif); font-weight: 300; font-size: var(--fs-h1); line-height: 1.2; color: var(--c-olive-dark); }
-.reads__viewport { margin-top: var(--reads-head-gap); }
-.reads__track { display: flex; align-items: stretch; gap: var(--reads-gap); width: max-content; transition: transform var(--reads-time) var(--ease); }
+.reads__viewport { margin-top: 80px; }   /* de «Ver todos los artículos» a las tarjetas */
+.reads__track { display: flex; align-items: stretch; gap: 0px; width: max-content; transition: transform var(--reads-time) var(--ease); }   /* separación entre tarjetas (las pequeñas ya dejan aire al encogerse) */
 /* Las tarjetas son las mismas del blog (.post-card); aquí solo cambian de tamaño según su posición */
 .reads__card {
-  flex: none; width: var(--reads-card); text-align: left;
-  transform: scale(var(--reads-side-scale)); opacity: var(--reads-side-opacity);
+  flex: none; width: 400px; text-align: left;   /* ancho de cada tarjeta (escritorio y tableta) */
+  transform: scale(.82); opacity: var(--reads-side-opacity);   /* tamaño de las tarjetas de los lados respecto a la del centro */
   transition: transform var(--reads-time) var(--ease), opacity var(--reads-time) var(--ease), box-shadow var(--reads-time) var(--ease);
 }
 .reads__card.is-active { transform: none; opacity: 1; box-shadow: var(--reads-shadow); }   /* la del centro: tamaño completo y una sombra suave */
-.reads__nav { display: flex; justify-content: center; gap: 16px; margin-top: var(--reads-nav-gap); }
+.reads__nav { display: flex; justify-content: center; gap: 16px; margin-top: 50px; }   /* de las tarjetas a las flechas */
 /* Flechas: los mismos botones redondos de los pases de fotos, más pequeños y en verde sobre fondo claro */
 .reads__btn { width: var(--reads-btn); height: var(--reads-btn); padding: 0; border: 0; border-radius: 50%; background: rgba(64, 66, 25, var(--reads-btn-opacity)); color: var(--c-olive-dark); cursor: pointer; transition: background-color var(--btn-hover-time) ease; }
 .reads__btn:hover { background: rgba(64, 66, 25, var(--reads-btn-opacity-hover)); }
@@ -2711,9 +2701,9 @@ sup { font-size: .65em; line-height: 0; vertical-align: .55em; }
 .reads__btn--prev svg { rotate: 180deg; }
 .reads__all { margin-top: 30px; white-space: nowrap; }   /* «Ver todos los artículos», bajo el titular */
 @media (max-width: 767px) {
-  .reads { padding-top: var(--reads-pad-mobile); padding-bottom: var(--reads-pad-bottom-mobile); }
+  .reads { padding-top: var(--reads-pad-mobile); padding-bottom: var(--reads-pad-mobile); }   /* ídem en móvil */
   .reads__heading { font-size: 1.75rem; }
-  .reads__card { width: var(--reads-card-mobile); }
+  .reads__card { width: 72vw; }   /* móvil: ancho de cada tarjeta (se asoman las de los lados) */
 }
 @media (min-width: 768px) and (max-width: 1199px) { .reads__heading { font-size: var(--fs-statement-tablet); } }
 .guide__grid:has(+ .reads) { padding-bottom: 0; }   /* el aire hasta el carrusel lo pone solo .reads: 80px */
@@ -2728,19 +2718,19 @@ sup { font-size: .65em; line-height: 0; vertical-align: .55em; }
 .post-card__body { padding: var(--post-title-gap) 12px calc(var(--post-title-gap) - var(--post-frame) + 4px); text-align: left; }
 .post-card__title { text-wrap: balance; }
 .post-card__text { -webkit-line-clamp: var(--blog-lines); display: -webkit-box; }   /* el resumen, bajo el título */
-.guide__intro.contact__intro.blog__intro { padding-bottom: var(--blog-intro-gap); }   /* página Blog: del titular a las tarjetas */
+.guide__intro.contact__intro.blog__intro { padding-bottom: 80px; }   /* página Blog: del titular a las tarjetas */
 
 /* ==========================================================================
    ARTÍCULO DEL BLOG · plantilla: entrada, foto principal, columna de lectura y «Sigue leyendo»
    ========================================================================== */
-.guide__intro.contact__intro.article__intro { padding-bottom: var(--article-intro-gap); }
+.guide__intro.contact__intro.article__intro { padding-bottom: 80px; }   /* artículo: del titular a la foto principal */
 .article__intro .contact__title { max-width: var(--blog-title-max); margin-inline: auto; text-wrap: balance; }
-.article__hero { max-width: var(--article-hero-max); margin: 0 auto; padding: 0 var(--edge); }
+.article__hero { max-width: 1000px; margin: 0 auto; padding: 0 var(--edge); }   /* artículo: ancho máximo de la foto principal */
 .article__hero img { display: block; width: 100%; border-radius: var(--radius); }
-.article__body { max-width: 665px; margin: var(--article-hero-gap) auto 0; padding: 0 var(--edge); box-sizing: content-box; }   /* columna de lectura, como Legal */
+.article__body { max-width: 665px; margin: 80px auto 0; padding: 0 var(--edge); box-sizing: content-box; }   /* columna de lectura, como Legal */
 .article__body p { margin: 0; font-size: 1rem; line-height: var(--lh-body); text-wrap: pretty; }
 .article__body p + p, .article__body * + p { margin-top: 24px; }
-.article__subtitle { margin: var(--article-section-gap) 0 0; font-family: var(--f-serif); font-weight: 400; font-size: var(--fs-ladillo); line-height: 1.2; text-transform: uppercase; color: var(--c-olive-dark); }   /* como los ladillos de la web (.care__title): Canela en mayúsculas */
+.article__subtitle { margin: 80px 0 0; font-family: var(--f-serif); font-weight: 400; font-size: var(--fs-ladillo); line-height: 1.2; text-transform: uppercase; color: var(--c-olive-dark); }   /* como los ladillos de la web (.care__title): Canela en mayúsculas */
 .article__subtitle + * { margin-top: 24px !important; }
 .article__quote { margin: 40px 0; font-family: var(--f-serif); font-weight: 300; font-size: var(--fs-entradilla); line-height: 1.3; color: var(--c-olive-dark); }
 .article__pair { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: start; }
@@ -2750,13 +2740,13 @@ sup { font-size: .65em; line-height: 0; vertical-align: .55em; }
 .article__points { margin: 24px 0 0; padding-left: 1.1em; font-weight: 500; line-height: 1.8; }
 .article__credits { margin-top: 60px !important; font-size: var(--fs-caption) !important; opacity: .7; }
 .article__back { margin-top: 60px; }
-.article__more { padding: var(--article-more-pad) 0 0; text-align: center; }
+.article__more { padding: 200px 0 0; text-align: center; }   /* artículo: espacio antes de «Sigue leyendo» (escritorio) */
 .article__more .reads__heading { margin-bottom: 60px; }
 .article__more .blog__list { text-align: left; }
 @media (max-width: 767px) {
   .article__body p { font-size: var(--fs-body-tablet); }
   .article__pair { grid-template-columns: 1fr; }
-  .article__more { padding-top: var(--article-more-pad-mobile); }
+  .article__more { padding-top: 100px; }   /* ídem en móvil */
 }
 @media (min-width: 768px) and (max-width: 1199px) {
   .article__body, .article__hero { max-width: none; padding-left: var(--text-side-tablet); padding-right: var(--text-side-tablet); }
