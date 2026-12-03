@@ -1995,6 +1995,7 @@ body.page-cream { background: var(--c-bg); }
 .contact__data--spaced dt:first-child { margin-top: 0; }
 .contact__lead { margin: 30px 0 50px; font-size: 1rem; line-height: var(--lh-body); }
 .contact__cta { margin-top: 50px; }
+.contact__map-link { display: block; }   /* el mapa entero abre la ficha del hotel en Google Maps */
 .contact__media { flex: 0 1 665px; margin: 0; }
 .contact__media img {
   display: block;
@@ -2057,11 +2058,12 @@ body.menu-open { overflow: hidden; }
 html:has(body.menu-open) { overflow: hidden; } /* la página de detrás no hace scroll con el menú abierto */
 .menu { overflow: hidden; }                    /* el menú tampoco: todo cabe en pantalla */
 /* Con el menú abierto se ocultan el logo y las etiquetas de la cabecera (el menú lleva su logo) */
-body.menu-open .header__meta,
-body.menu-open .header__lang { visibility: hidden; }
+body.menu-open .header__meta { visibility: hidden; }
+/* El desplegable de idioma sigue a la vista sobre el menú, en claro y por encima de la cortina */
+:is(body.menu-open, body.menu-closing) .header__lang { z-index: 20; opacity: 1; color: var(--c-on-dark); }
 /* al cerrar, reaparecen cuando la cortina ya ha subido */
-.header__meta, .header__lang { transition: visibility 0s linear calc(var(--menu-time) + var(--menu-text-time)); }
-body.menu-open :is(.header__meta, .header__lang) { transition-delay: 0s; }
+.header__meta { transition: visibility 0s linear calc(var(--menu-time) + var(--menu-text-time)); }
+body.menu-open .header__meta { transition-delay: 0s; }
 /* El logo de la cabecera se queda quieto sobre el menú, como Reservar y Menú (sin animación);
    sobre el verde del menú siempre en su versión clara */
 :is(body.menu-open, body.menu-closing) .hero__logo img { content: url("../assets/img/home/slider_hero/logo-viento.svg"); } /* también mientras la cortina se va */
@@ -2123,7 +2125,20 @@ body.menu-open .menu__col::after {
   transition: scale var(--menu-line-time) var(--ease) var(--menu-time);
 }
 body.menu-leaving .menu__col::after { scale: 1 0; transition-delay: 0s; }
-.menu__lang { display: none; }                 /* el idioma del menú solo se ve en móvil */
+/* Idioma en el menú: solo en móvil y tableta en vertical (ES · EN, el elegido subrayado).
+   En escritorio se queda el desplegable de la cabecera, visible también con el menú abierto */
+.menu__lang { display: none; gap: 4px; margin: 0; padding: 0; list-style: none; }
+.menu__lang button {
+  min-width: 44px;                            /* zona cómoda para el dedo */
+  height: 36px;
+  font-size: .9375rem;                        /* 15px */
+  letter-spacing: .08em;
+  color: inherit;
+  opacity: .5;
+  transition: opacity .3s var(--ease);
+}
+.menu__lang button:hover { opacity: 1; }
+.menu__lang button[aria-current="true"] { opacity: 1; text-decoration: underline; text-underline-offset: 4px; }
 .menu__nav {
   display: flex;
   flex-direction: column;
@@ -2201,18 +2216,8 @@ body.menu-leaving .menu__col::after { scale: 1 0; transition-delay: 0s; }
   .menu__contact { grid-row: 6; position: static; margin: 0; gap: 2px; }   /* email y teléfono en el sitio de las redes · separados: cómodos de pulsar */
   .menu__contact a { padding: 6px 0; font-size: 1rem; }   /* correo y teléfono: 16px */
   .menu__social { display: none; }             /* móvil: sin redes sociales en el menú */
-  /* Idioma bajo el logo: ES · EN, el elegido subrayado */
-  .menu__lang { display: flex; grid-row: 1; align-self: center; gap: 4px; margin: 0; padding: 0; list-style: none; } /* en el hueco entre el logo y las etiquetas, centrado */
-  .menu__lang button {
-    min-width: 44px;                            /* zona cómoda para el dedo */
-    height: 36px;
-    font-size: .9375rem;                        /* 15px */
-    letter-spacing: .08em;
-    color: inherit;
-    opacity: .5;
-    transition: opacity .3s var(--ease);
-  }
-  .menu__lang button[aria-current="true"] { opacity: 1; text-decoration: underline; text-underline-offset: 4px; }
+  /* Idioma bajo el logo, en el hueco entre el logo y las etiquetas, centrado */
+  .menu__lang { display: flex; grid-row: 1; align-self: center; }
 }
 
 /* ==========================================================
