@@ -2685,7 +2685,6 @@ html.is-loading body { background: transparent; }
 /* «m²»: la tipografía no tiene el carácter ², así que el 2 va como superíndice sin alterar el interlineado */
 sup { font-size: .65em; line-height: 0; vertical-align: .55em; }
 /* Pie: «Aviso legal · Privacidad · Cookies» con un punto medio entre enlaces */
-.footer__legal li + li::before { content: "·"; margin-right: var(--footer-legal-dot-gap); opacity: .6; }
 /* Pie: botón «Reserva tu estancia» bajo el lema, en crema sobre el verde oscuro */
 .footer__cta { margin-top: var(--footer-cta-gap); border-color: var(--c-on-dark); color: var(--c-on-dark); }
 .footer__cta:hover { background: var(--c-on-dark); color: var(--c-olive-dark); }

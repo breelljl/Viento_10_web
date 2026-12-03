@@ -44,7 +44,6 @@
   --fs-blog-title-mobile: 1.5rem;  /* 24px · ídem en móvil */
   --guide-top: 12.5rem;            /* 200px · escritorio: espacio de la cabecera al antetítulo en Sobre Córdoba, Contacto, Legal y Blog (antes 300px) */
   --footer-cta-gap: 40px;          /* pie: espacio entre el lema y el botón «Reserva tu estancia» */
-  --footer-legal-dot-gap: 24px;    /* pie: espacio entre el punto medio y el enlace siguiente */
   --article-intro-gap: 80px;       /* artículo: del titular a la foto principal */
   --article-hero-max: 1000px;      /* artículo: ancho máximo de la foto principal */
   --article-hero-gap: 80px;        /* artículo: de la foto principal al texto */
