@@ -1389,15 +1389,16 @@ html:has(body.no-scroll) { overflow: hidden; } /* Safari: si no, la página de d
 .gallery__thumbs img { display: block; height: 50px; width: auto; }
 
 @media (max-width: 767px) {
-  /* Móvil: «Cerrar» centrado arriba, nombre y datos debajo, foto centrada en el hueco libre y miniaturas abajo */
-  .gallery[open] { display: block; padding: 0; }
+  /* Móvil: «Cerrar» centrado arriba, nombre debajo, foto centrada entre el nombre y las miniaturas
+     (el mismo espacio arriba y abajo, sea el nombre de una o dos líneas) y miniaturas abajo */
+  .gallery[open] { display: flex; flex-direction: column; align-items: stretch; gap: var(--gallery-m-min-gap); padding: var(--gallery-m-head-top) var(--gutter-sm) var(--gallery-m-thumbs-bottom); }
   .gallery__close { top: var(--gallery-m-close-top); left: 50%; right: auto; translate: -50% 0; }
-  .gallery__head { position: absolute; top: var(--gallery-m-head-top); left: var(--gutter-sm); right: var(--gutter-sm); }
+  .gallery__head { position: static; }
   .gallery__name { font-size: 1.25rem; }
-  .gallery__details { margin-top: 8px; font-size: .875rem; letter-spacing: .02em; text-transform: none; } /* «1-2 personas • Cama doble», en minúsculas */
-  .gallery__stage { position: absolute; top: var(--gallery-m-stage-top); bottom: var(--gallery-m-stage-bottom); left: var(--gutter-sm); right: var(--gutter-sm); width: auto; }
-  .gallery__img { max-width: 100%; max-height: calc(var(--screen-h) - var(--gallery-m-stage-top) - var(--gallery-m-stage-bottom)); } /* la foto entera: horizontales a todo el ancho, verticales a todo el alto del hueco */
-  .gallery__thumbs { position: absolute; left: var(--gutter-sm); right: var(--gutter-sm); bottom: var(--gallery-m-thumbs-bottom); justify-content: flex-start; }
+  .gallery__details { display: none; }   /* móvil: solo el nombre, sin datos */
+  .gallery__stage { position: relative; flex: 1 1 0; width: 100%; }
+  .gallery__img { position: absolute; inset: 0; margin: auto; max-width: 100%; max-height: 100%; } /* la foto entera, centrada en el hueco */
+  .gallery__thumbs { position: static; flex: none; justify-content: flex-start; }
   .gallery__thumbs img { height: var(--gallery-m-thumb-h); }
   .gallery__nav { display: none; }           /* en móvil se desliza con el dedo */
 }

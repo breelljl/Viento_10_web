@@ -150,8 +150,7 @@
   /* Galería de habitaciones · móvil */
   --gallery-m-close-top: 45px;     /* «Cerrar» desde arriba */
   --gallery-m-head-top: 95px;      /* nombre de la habitación desde arriba */
-  --gallery-m-stage-top: 200px;    /* el hueco de la foto empieza aquí (bajo los datos) */
-  --gallery-m-stage-bottom: 110px; /* y acaba a esta distancia del borde inferior (sobre las miniaturas) */
+  --gallery-m-min-gap: 40px;       /* espacio mínimo entre el nombre y la foto, y entre la foto y las miniaturas */
   --gallery-m-thumbs-bottom: 36px; /* miniaturas desde abajo */
   --gallery-m-thumb-h: 50px;       /* alto de las miniaturas */
   /* Galería de habitaciones · tableta en vertical */
