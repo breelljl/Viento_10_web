@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="en" class="is-loading">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rooms • Viento 10, Boutique Hotel in Córdoba</title>
+  <link rel="alternate" hreflang="es" href="../habitaciones.html">
+  <link rel="alternate" hreflang="en" href="habitaciones.html">
+  <link rel="stylesheet" href="../css/tokens.css?v=2026-12-04a">
+  <link rel="stylesheet" href="../css/style.css?v=2026-12-04a">
+</head>
+<body>
+
+  <!-- ============ PANTALLA DE CARGA ============ -->
+  <div class="loader" aria-hidden="true">
+    <svg class="loader__mark" viewBox="0 0 85 122" width="104" height="150"><path pathLength="1" style="--i: 0" d="M42.3237 1C65.1462 1 83.6474 19.4194 83.6474 42.141V79.859C83.6474 102.581 65.1462 121 42.3237 121C19.5013 121 1 102.581 1 79.859V42.141C1 19.4194 19.5013 1 42.3237 1Z"/><path pathLength="1" style="--i: 1" d="M1.1521 70.8845H83.4654"/><path pathLength="1" style="--i: 2" d="M42.5 36.9314L42.5 19.4314"/><path pathLength="1" style="--i: 2" d="M42.5 36.9314L36.4214 20.4878"/><path pathLength="1" style="--i: 2" d="M42.5 36.9314L31.0786 23.526"/><path pathLength="1" style="--i: 2" d="M42.5 36.9314L27.1096 28.1789"/><path pathLength="1" style="--i: 2" d="M42.5 36.9314L25 33.8932"/><path pathLength="1" style="--i: 2" d="M42.5 36.9314L25 39.9697"/><path pathLength="1" style="--i: 2" d="M42.5 36.9314L27.1096 45.6789"/><path pathLength="1" style="--i: 2" d="M42.5 36.9314L31.0786 50.3369"/><path pathLength="1" style="--i: 2" d="M42.5 36.9314L36.4214 53.3751"/><path pathLength="1" style="--i: 2" d="M42.5 36.9314L42.5 54.4314"/><path pathLength="1" style="--i: 2" d="M42.5 36.9314L48.5785 53.3751"/><path pathLength="1" style="--i: 2" d="M42.5 36.9314L53.9214 50.3369"/><path pathLength="1" style="--i: 2" d="M42.5 36.9314L57.8903 45.6789"/><path pathLength="1" style="--i: 2" d="M42.5 36.9314L59.9999 39.9697"/><path pathLength="1" style="--i: 2" d="M42.5 36.9314L59.9999 33.8932"/><path pathLength="1" style="--i: 2" d="M42.5 36.9314L57.8903 28.1789"/><path pathLength="1" style="--i: 2" d="M42.5 36.9314L53.9214 23.526"/><path pathLength="1" style="--i: 2" d="M42.5 36.9314L48.5785 20.4878"/><path pathLength="1" style="--i: 3" d="M27.4417 86.5898L32.781 84.6304H34.1173V120.226"/><path pathLength="1" style="--i: 4" d="M39.7908 96.4895V96.423C39.7908 90.0127 43.5569 84.4006 49.4976 84.4006C55.4383 84.4006 59.1375 89.9462 59.1375 96.3565V96.423C59.1375 102.833 55.3654 108.445 49.4307 108.445C43.4961 108.445 39.7908 102.9 39.7908 96.4895Z"/></svg>
+    <p class="loader__text">Hotel Viento 10<br>Córdoba</p>
+  </div>
+  <noscript><style>.loader { display: none; } html.is-loading { overflow: auto; background: none; }</style></noscript>
+
+  <!-- ============ HEADER ============ -->
+  <header class="header">
+    <a class="hero__logo" href="index.html"><img src="../assets/img/home/slider_hero/logo-viento.svg" data-dark-src="../assets/img/home/slider_hero/logo-viento_oscuro.svg" alt="Viento 10 · Home" width="210" height="40"></a>  <!-- logo fijo, siempre visible -->
+    <div class="header__meta">
+      <nav class="header__nav" aria-label="Main">
+        <a href="habitaciones.html">Rooms</a>
+        <a href="hotel.html">The Hotel</a>
+        <a href="vivir.html">Life at Viento 10</a>
+      </nav>
+    </div>
+    <div class="lang header__lang" id="lang">
+      <button class="lang__toggle" type="button" aria-haspopup="true" aria-expanded="false">
+        <span class="lang__current">EN</span>
+        <svg class="lang__arrow" width="8" height="8" viewBox="0 0 8 8" aria-hidden="true"><path d="M0.5 2.5L4 6L7.5 2.5" fill="none" stroke="currentColor" stroke-width="1"/></svg>
+      </button>
+      <ul class="lang__list" hidden>
+        <li><button type="button" lang="es" aria-label="Español">ES</button></li>
+        <li><button type="button" lang="en" aria-current="true" aria-label="English">EN</button></li>
+      </ul>
+    </div>
+    <div class="header__actions">
+      <a href="https://direct-book.com/properties/viento10direct?locale=en&amp;items[0][adults]=1&amp;items[0][children]=0&amp;items[0][infants]=0&amp;currency=EUR&amp;trackPage=yes" class="btn btn--light" target="_blank" rel="noopener">Book</a>
+      <button class="btn btn--olive menu-toggle" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+    </div>
+  </header>
+
+  <!-- ============ MENÚ DESPLEGABLE ============ -->
+  <div class="menu" id="menu" aria-hidden="true">
+    <div class="menu__col">
+      <ul class="menu__lang" aria-label="Language"> <!-- solo en móvil: en escritorio el idioma está en la cabecera -->
+        <li><button type="button" lang="es" aria-label="Español">ES</button></li>
+        <li><button type="button" lang="en" aria-current="true" aria-label="English">EN</button></li>
+      </ul>
+      <nav class="menu__nav" aria-label="Menu">
+        <a href="index.html" style="--i: 0"><span>Home</span></a>
+        <a href="hotel.html" style="--i: 1"><span>The Hotel</span></a>
+        <a href="habitaciones.html" style="--i: 2"><span>Rooms</span></a>
+        <a href="vivir.html" style="--i: 3"><span>Life at Viento 10</span></a>
+        <a href="cordoba.html" style="--i: 4"><span>About Córdoba</span></a>
+        <a href="../blog.html" style="--i: 5"><span>Blog</span></a>
+        <a href="contacto.html" style="--i: 6"><span>Contact</span></a>
+      </nav>
+      <p class="menu__contact">
+        <a href="mailto:cordoba@hotelviento10.es">cordoba@hotelviento10.es</a>
+        <a href="tel:+34744655732">+34 744 655 732</a>
+      </p>
+      <ul class="menu__social">
+        <li><a href="https://api.whatsapp.com/send/?phone=34744655732&amp;text=Hi%21+I%27d+like+to+ask+about...&amp;type=phone_number&amp;app_absent=0" target="_blank" rel="noopener" aria-label="WhatsApp"><img src="../assets/img/home/cordoba/img_whatsapp.svg" alt="" width="40" height="40"></a></li>
+        <li><a href="https://www.instagram.com/viento10hotel/" target="_blank" rel="noopener" aria-label="Instagram"><img src="../assets/img/home/cordoba/img_instagram.svg" alt="" width="40" height="40"></a></li>
+        <li><a href="https://www.facebook.com/hotelviento10cordoba/" target="_blank" rel="noopener" aria-label="Facebook"><img src="../assets/img/home/cordoba/img_facebook.svg" alt="" width="40" height="40"></a></li>
+      </ul>
+    </div>
+    <div class="menu__media">
+      <img class="menu__img is-active" data-for="index.html" src="../assets/img/home/Menu/img_hierba_viento.jpg" alt="Green grass swaying in the wind">
+      <img class="menu__img" data-for="hotel.html" src="../assets/img/home/Menu/img_menu_hotel.jpg" alt="Stone fountain with a water spout beside a white wall">
+      <img class="menu__img" data-for="habitaciones.html" src="../assets/img/home/Menu/img_menu_habitaciones.jpg" alt="Coloured light reflections on a white wall and a stone floor">
+      <img class="menu__img" data-for="vivir.html" src="../assets/img/home/Menu/img_menu_vivir-viento.jpg" alt="Indoor pool with light and shadow on the walls">
+      <img class="menu__img" data-for="cordoba.html" src="../assets/img/home/Menu/img_menu_sobre-cordoba.jpg" alt="Façades in the historic centre of Córdoba under a blue sky">
+      <img class="menu__img" data-for="blog.html" src="../assets/img/home/Menu/img_menu_blog.png" alt="Calle del Viento street sign seen through leaves">
+      <img class="menu__img" data-for="contacto.html" src="../assets/img/home/Menu/img_menu_contacto.jpg" alt="Key to room 209 with a leather key ring on marble">
+    </div>
+  </div>
+
+  <main>
+    <!-- ============ HERO · HABITACIONES ============ -->
+    <section data-dark class="hero hero--page" id="inicio">
+      <div class="hero__slides">
+        <img class="hero__bg is-active" src="../assets/img/habitaciones/hero-habitaciones/img_hero_habitacion.jpg" alt="Studio kitchen with a view of the bedroom">
+      </div>
+      <h1 class="hero__title">Our <em>Rooms</em></h1>
+      <div class="hero__bottom">
+        <p class="hero__tagline">Rooms cared for<br>down to the last detail</p>
+        <span class="hero__scroll" aria-hidden="true"></span> <!-- línea animada -->
+      </div>
+    </section>
+
+    <!-- ============ ENTRADA ============ -->
+    <section class="page-intro">
+      <div class="statement reveal">
+        <p class="eyebrow eyebrow--pre">Rooms</p>
+        <p class="statement__text">Every room has its own light and its own quiet: a different way of living in the same house.</p>
+      </div>
+    </section>
+
+    <!-- ============ LISTADO DE HABITACIONES ============
+         Portada = foto 00 de cada carpeta. data-gallery = todas las fotos, en orden (para la galería) -->
+    <section class="room-list">
+      <article class="room-card reveal" id="doble-jardin">
+        <div class="room-card__media">
+          <img class="room-card__img" data-parallax="0.1" src="../assets/img/habitaciones/doble-jardin/00_hab209-doble-jardin.jpg" alt="Garden double room">
+          <header class="room-card__head">
+            <h2 class="room-card__name">Garden Double</h2>
+          </header>
+          <button class="room-card__gallery link-arrow" type="button" data-gallery="../assets/img/habitaciones/doble-jardin/00_hab209-doble-jardin.jpg,../assets/img/habitaciones/doble-jardin/01_hab209-doble-jardin.jpg,../assets/img/habitaciones/doble-jardin/02_hab209-doble-jardin.jpg,../assets/img/habitaciones/doble-jardin/03_hab209-doble-jardin.jpg,../assets/img/habitaciones/doble-jardin/04_hab209-doble-jardin.jpg,../assets/img/habitaciones/doble-jardin/05_hab209-doble-jardin.jpg,../assets/img/habitaciones/doble-jardin/06_hab209-doble-jardin.jpg,../assets/img/habitaciones/doble-jardin/07_hab209-doble-jardin.jpg">View gallery
+          </button>
+        </div>
+        <div class="room-card__foot">
+          <div class="room-card__info">
+            <p class="room-card__details">2 guests • Double bed • 17.8&nbsp;m<sup>2</sup></p>
+            <p class="room-card__text">The windows open onto the little garden, and with them comes the song of blackbirds, swifts and swallows. A tranquil first-floor room with its own minibar.</p>
+          </div>
+          <a href="https://direct-book.com/properties/viento10direct?locale=en&amp;items[0][adults]=1&amp;items[0][children]=0&amp;items[0][infants]=0&amp;currency=EUR&amp;trackPage=yes" class="btn btn--outline" target="_blank" rel="noopener">Check availability</a>
+        </div>
+      </article>
+      <article class="room-card reveal" id="estudio-jardin">
+        <div class="room-card__media">
+          <img class="room-card__img" data-parallax="0.1" src="../assets/img/habitaciones/estudio-jardin/00_hab210-estudio-jardin.jpg" alt="Garden studio room">
+          <header class="room-card__head">
+            <h2 class="room-card__name">Garden Studio</h2>
+          </header>
+          <button class="room-card__gallery link-arrow" type="button" data-gallery="../assets/img/habitaciones/estudio-jardin/00_hab210-estudio-jardin.jpg,../assets/img/habitaciones/estudio-jardin/01_hab210-estudio-jardin.jpg,../assets/img/habitaciones/estudio-jardin/02_hab210-estudio-jardin.jpg,../assets/img/habitaciones/estudio-jardin/03_hab210-estudio-jardin.jpg,../assets/img/habitaciones/estudio-jardin/04_hab210-estudio-jardin.jpg,../assets/img/habitaciones/estudio-jardin/05_hab210-estudio-jardin.jpg,../assets/img/habitaciones/estudio-jardin/06_hab210-estudio-jardin.jpg,../assets/img/habitaciones/estudio-jardin/07_hab210-estudio-jardin.jpg,../assets/img/habitaciones/estudio-jardin/08_hab210-estudio-jardin.jpg,../assets/img/habitaciones/estudio-jardin/09_hab210-estudio-jardin.jpg">View gallery
+          </button>
+        </div>
+        <div class="room-card__foot">
+          <div class="room-card__info">
+            <p class="room-card__details">2 guests • Super king-size bed • 35.2&nbsp;m<sup>2</sup></p>
+            <p class="room-card__text">The garden at your feet and the sky filling your view: that is life in this first-floor studio, with its own kitchen and a small fridge for those who like to stay in a little longer, and a separate sitting area for reading or resting without leaving the room. On the walls hang paintings by Adela, daughter of Gerardo senior.</p>
+          </div>
+          <a href="https://direct-book.com/properties/viento10direct?locale=en&amp;items[0][adults]=1&amp;items[0][children]=0&amp;items[0][infants]=0&amp;currency=EUR&amp;trackPage=yes" class="btn btn--outline" target="_blank" rel="noopener">Check availability</a>
+        </div>
+      </article>
+      <article class="room-card reveal" id="pequena-terraza">
+        <div class="room-card__media">
+          <img class="room-card__img" data-parallax="0.1" src="../assets/img/habitaciones/pequena-terraza/00_hab203-doble-pequena.jpg" alt="Small double room with terrace">
+          <header class="room-card__head">
+            <h2 class="room-card__name">Small Double with&nbsp;Terrace</h2>
+          </header>
+          <button class="room-card__gallery link-arrow" type="button" data-gallery="../assets/img/habitaciones/pequena-terraza/00_hab203-doble-pequena.jpg,../assets/img/habitaciones/pequena-terraza/01_hab203-doble-pequena.jpg,../assets/img/habitaciones/pequena-terraza/02_hab203-doble-pequena.jpg,../assets/img/habitaciones/pequena-terraza/03_hab203-doble-pequena.jpg,../assets/img/habitaciones/pequena-terraza/04_hab203-doble-pequena.jpg,../assets/img/habitaciones/pequena-terraza/05_hab203-doble-pequena.jpg,../assets/img/habitaciones/pequena-terraza/06_hab203-doble-pequena.jpg">View gallery
+          </button>
+        </div>
+        <div class="room-card__foot">
+          <div class="room-card__info">
+            <p class="room-card__details">2 guests • Double bed • 18&nbsp;m<sup>2</sup></p>
+            <p class="room-card__text">On the first floor, with finishes in mauve and wood, thick walls wrap around the room and shield it from the noise of the world. The terrace looks onto our garden, where the jasmine slowly grows in the southern sun.</p>
+          </div>
+          <a href="https://direct-book.com/properties/viento10direct?locale=en&amp;items[0][adults]=1&amp;items[0][children]=0&amp;items[0][infants]=0&amp;currency=EUR&amp;trackPage=yes" class="btn btn--outline" target="_blank" rel="noopener">Check availability</a>
+        </div>
+      </article>
+      <article class="room-card reveal" id="doble-primera">
+        <div class="room-card__media">
+          <img class="room-card__img" data-parallax="0.1" src="../assets/img/habitaciones/doble-primera/00_hab205-doble-primera-planta.jpg" alt="First-floor double room">
+          <header class="room-card__head">
+            <h2 class="room-card__name">First-Floor Double</h2>
+          </header>
+          <button class="room-card__gallery link-arrow" type="button" data-gallery="../assets/img/habitaciones/doble-primera/00_hab205-doble-primera-planta.jpg,../assets/img/habitaciones/doble-primera/01_hab205-doble-primera-planta.jpg,../assets/img/habitaciones/doble-primera/02_hab205-doble-primera-planta.jpg">View gallery
+          </button>
+        </div>
+        <div class="room-card__foot">
+          <div class="room-card__info">
+            <p class="room-card__details">2 guests • Double bed • 20.4&nbsp;m<sup>2</sup></p>
+            <p class="room-card__text">Light comes in from two directions, a window onto the glass corridor and a skylight in the ceiling, and settles on wooden floors and silver-grey microcement. Above the bed, a headboard by Rocío Moreno, “Suzani”, puts its signature on the room.</p>
+          </div>
+          <a href="https://direct-book.com/properties/viento10direct?locale=en&amp;items[0][adults]=1&amp;items[0][children]=0&amp;items[0][infants]=0&amp;currency=EUR&amp;trackPage=yes" class="btn btn--outline" target="_blank" rel="noopener">Check availability</a>
+        </div>
+      </article>
+      <article class="room-card reveal" id="twin-primera">
+        <div class="room-card__media">
+          <img class="room-card__img" data-parallax="0.1" src="../assets/img/habitaciones/twin-primera/00_hab206-twin-primera-planta.jpg" alt="First-floor twin room">
+          <header class="room-card__head">
+            <h2 class="room-card__name">First-Floor Twin</h2>
+          </header>
+          <button class="room-card__gallery link-arrow" type="button" data-gallery="../assets/img/habitaciones/twin-primera/00_hab206-twin-primera-planta.jpg,../assets/img/habitaciones/twin-primera/01_hab206-twin-primera-planta.jpg,../assets/img/habitaciones/twin-primera/02_hab206-twin-primera-planta.jpg,../assets/img/habitaciones/twin-primera/03_hab206-twin-primera-planta.jpg">View gallery
+          </button>
+        </div>
+        <div class="room-card__foot">
+          <div class="room-card__info">
+            <p class="room-card__details">2 guests • Two single beds • 19.1&nbsp;m<sup>2</sup></p>
+            <p class="room-card__text">Two single beds under the same light that floods in from the glass corridor, on the first floor. The “Tiger Lines” headboard by Rocío Moreno adds the only stroke of colour in a room made for rest.</p>
+          </div>
+          <a href="https://direct-book.com/properties/viento10direct?locale=en&amp;items[0][adults]=1&amp;items[0][children]=0&amp;items[0][infants]=0&amp;currency=EUR&amp;trackPage=yes" class="btn btn--outline" target="_blank" rel="noopener">Check availability</a>
+        </div>
+      </article>
+      <article class="room-card reveal" id="doble-patio">
+        <div class="room-card__media">
+          <img class="room-card__img" data-parallax="0.1" src="../assets/img/habitaciones/doble-patio/00_hab201-doble-patio.jpg" alt="Patio double room">
+          <header class="room-card__head">
+            <h2 class="room-card__name">Patio Double</h2>
+          </header>
+          <button class="room-card__gallery link-arrow" type="button" data-gallery="../assets/img/habitaciones/doble-patio/00_hab201-doble-patio.jpg,../assets/img/habitaciones/doble-patio/01_hab201-doble-patio.jpg,../assets/img/habitaciones/doble-patio/02_hab201-doble-patio.jpg,../assets/img/habitaciones/doble-patio/03_hab201-doble-patio.jpg,../assets/img/habitaciones/doble-patio/04_hab201-doble-patio.jpg,../assets/img/habitaciones/doble-patio/05_hab201-doble-patio.jpg">View gallery
+          </button>
+        </div>
+        <div class="room-card__foot">
+          <div class="room-card__info">
+            <p class="room-card__details">2 guests • Double bed • 20.7&nbsp;m<sup>2</sup></p>
+            <p class="room-card__text">On the ground floor, above a polished concrete floor with a metallic gold finish. A glass panel bearing Turner's landscape “Castle” separates the room from the 14th-century colonnaded patio. The headboard, “Tiger Lines”, is by Rocío Moreno.</p>
+          </div>
+          <a href="https://direct-book.com/properties/viento10direct?locale=en&amp;items[0][adults]=1&amp;items[0][children]=0&amp;items[0][infants]=0&amp;currency=EUR&amp;trackPage=yes" class="btn btn--outline" target="_blank" rel="noopener">Check availability</a>
+        </div>
+      </article>
+      <article class="room-card reveal" id="twin-patio">
+        <div class="room-card__media">
+          <img class="room-card__img" data-parallax="0.1" src="../assets/img/habitaciones/twin-patio/00_hab202-twin-patio.jpg" alt="Patio twin room">
+          <header class="room-card__head">
+            <h2 class="room-card__name">Patio Twin</h2>
+          </header>
+          <button class="room-card__gallery link-arrow" type="button" data-gallery="../assets/img/habitaciones/twin-patio/00_hab202-twin-patio.jpg,../assets/img/habitaciones/twin-patio/01_hab202-twin-patio.jpg,../assets/img/habitaciones/twin-patio/02_hab202-twin-patio.jpg,../assets/img/habitaciones/twin-patio/04_hab202-twin-patio.jpg,../assets/img/habitaciones/twin-patio/05_hab202-twin-patio.jpg">View gallery
+          </button>
+        </div>
+        <div class="room-card__foot">
+          <div class="room-card__info">
+            <p class="room-card__details">2 guests • Two single beds • 20.4&nbsp;m<sup>2</sup></p>
+            <p class="room-card__text">Gold and turquoise meet on the ground floor, above the same polished metallic gold concrete floor, facing the colonnaded patio. The headboard, “Fez Embroiderie”, is by Rocío Moreno.</p>
+          </div>
+          <a href="https://direct-book.com/properties/viento10direct?locale=en&amp;items[0][adults]=1&amp;items[0][children]=0&amp;items[0][infants]=0&amp;currency=EUR&amp;trackPage=yes" class="btn btn--outline" target="_blank" rel="noopener">Check availability</a>
+        </div>
+      </article>
+      <article class="room-card reveal" id="doble-terraza">
+        <div class="room-card__media">
+          <img class="room-card__img" data-parallax="0.1" src="../assets/img/habitaciones/doble-terraza/00_hab208-doble-terraza.jpg" alt="Terrace double room">
+          <header class="room-card__head">
+            <h2 class="room-card__name">Terrace Double</h2>
+          </header>
+          <button class="room-card__gallery link-arrow" type="button" data-gallery="../assets/img/habitaciones/doble-terraza/00_hab208-doble-terraza.jpg,../assets/img/habitaciones/doble-terraza/01_hab208-doble-terraza.jpg,../assets/img/habitaciones/doble-terraza/02_hab208-doble-terraza.jpg,../assets/img/habitaciones/doble-terraza/03_hab208-doble-terraza.jpg,../assets/img/habitaciones/doble-terraza/04_hab208-doble-terraza.jpg,../assets/img/habitaciones/doble-terraza/05_hab208-doble-terraza.jpg">View gallery
+          </button>
+        </div>
+        <div class="room-card__foot">
+          <div class="room-card__info">
+            <p class="room-card__details">2 guests • Double bed • 18&nbsp;m<sup>2</sup></p>
+            <p class="room-card__text">The highest room in the house, with a private terrace and views of Santiago Church. The bathroom, inside an orange glass bubble, is the one surprise you won't see coming.</p>
+          </div>
+          <a href="https://direct-book.com/properties/viento10direct?locale=en&amp;items[0][adults]=1&amp;items[0][children]=0&amp;items[0][infants]=0&amp;currency=EUR&amp;trackPage=yes" class="btn btn--outline" target="_blank" rel="noopener">Check availability</a>
+        </div>
+      </article>
+      <article class="room-card reveal" id="junior-patio">
+        <div class="room-card__media">
+          <img class="room-card__img" data-parallax="0.1" src="../assets/img/habitaciones/junior-patio/00_hab204-junior-patio.jpg" alt="Patio junior room">
+          <header class="room-card__head">
+            <h2 class="room-card__name">Patio Junior</h2>
+          </header>
+          <button class="room-card__gallery link-arrow" type="button" data-gallery="../assets/img/habitaciones/junior-patio/00_hab204-junior-patio.jpg,../assets/img/habitaciones/junior-patio/01_hab204-junior-patio.jpg,../assets/img/habitaciones/junior-patio/02_hab204-junior-patio.jpg,../assets/img/habitaciones/junior-patio/03_hab204-junior-patio.jpg,../assets/img/habitaciones/junior-patio/04_hab204-junior-patio.jpg">View gallery
+          </button>
+        </div>
+        <div class="room-card__foot">
+          <div class="room-card__info">
+            <p class="room-card__details">2-3 guests • King-size bed and sofa bed • 22.2&nbsp;m<sup>2</sup></p>
+            <p class="room-card__text">Spacious and bright, with a king-size bed and a sofa bed for those travelling as a group. The windows look onto the colonnaded patio, and the “Sol y Luna” headboard crowns the room. The sofa bed sleeps a third guest.</p>
+          </div>
+          <a href="https://direct-book.com/properties/viento10direct?locale=en&amp;items[0][adults]=1&amp;items[0][children]=0&amp;items[0][infants]=0&amp;currency=EUR&amp;trackPage=yes" class="btn btn--outline" target="_blank" rel="noopener">Check availability</a>
+        </div>
+      </article>
+      <article class="room-card reveal" id="suite-junior">
+        <div class="room-card__media">
+          <img class="room-card__img" data-parallax="0.1" src="../assets/img/habitaciones/suite-junior/00_hab207-suite-junior-calle.jpg" alt="Street-facing junior suite">
+          <header class="room-card__head">
+            <h2 class="room-card__name">Street Junior Suite</h2>
+          </header>
+          <button class="room-card__gallery link-arrow" type="button" data-gallery="../assets/img/habitaciones/suite-junior/00_hab207-suite-junior-calle.jpg,../assets/img/habitaciones/suite-junior/01_hab207-suite-junior-calle.jpg,../assets/img/habitaciones/suite-junior/02_hab207-suite-junior-calle.jpg,../assets/img/habitaciones/suite-junior/03_hab207-suite-junior-calle.jpg,../assets/img/habitaciones/suite-junior/04_hab207-suite-junior-calle.jpg,../assets/img/habitaciones/suite-junior/05_hab207-suite-junior-calle.jpg">View gallery
+          </button>
+        </div>
+        <div class="room-card__foot">
+          <div class="room-card__info">
+            <p class="room-card__details">2-3 guests • King-size bed and sofa bed • 30.1&nbsp;m<sup>2</sup></p>
+            <p class="room-card__text">The second-largest room in the house, at the end of the glass corridor, with original timber beams overhead and Calle del Viento as its view. The “Tye Dye” headboard completes the picture.</p>
+          </div>
+          <a href="https://direct-book.com/properties/viento10direct?locale=en&amp;items[0][adults]=1&amp;items[0][children]=0&amp;items[0][infants]=0&amp;currency=EUR&amp;trackPage=yes" class="btn btn--outline" target="_blank" rel="noopener">Check availability</a>
+        </div>
+      </article>
+    </section>
+
+    <!-- Amenidades: foto a todo el ancho con el titular y la caja de comodidades encima -->
+    <section data-dark class="amenities">
+      <picture>
+        <source media="(max-width: 767px)" srcset="../assets/img/habitaciones/amenidades/img_camarera-pisos_movil.jpg">
+        <img class="amenities__bg" data-parallax="0.1" src="../assets/img/habitaciones/amenidades/img_camarera-pisos.jpg" alt="Housekeeper preparing a room">
+      </picture>
+    </section>
+    <!-- Preguntas frecuentes: acordeón -->
+    <section class="faq">
+      <div class="faq__intro reveal">
+        <p class="eyebrow eyebrow--pre">Additional information</p>
+        <h2 class="faq__title">The essentials before you book</h2>
+      </div>
+      <ul class="faq__list reveal">
+          <li class="faq__item">
+            <h3 class="faq__heading">
+              <button class="faq__toggle" type="button" aria-expanded="false" aria-controls="faq-1">
+                <span class="faq__num">01</span> — Payment
+                <span class="faq__icon" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <div class="faq__panel" id="faq-1">
+              <div><p class="faq__answer">Payment is made at the hotel on arrival. The Non-Refundable rate is charged when you confirm your booking. Before your arrival, the hotel will pre-authorise your card.</p></div>
+            </div>
+          </li>
+          <li class="faq__item">
+            <h3 class="faq__heading">
+              <button class="faq__toggle" type="button" aria-expanded="false" aria-controls="faq-2">
+                <span class="faq__num">02</span> — Late arrivals
+                <span class="faq__icon" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <div class="faq__panel" id="faq-2">
+              <div><p class="faq__answer">Arrivals after 8:00 pm carry a €20 supplement.</p></div>
+            </div>
+          </li>
+          <li class="faq__item">
+            <h3 class="faq__heading">
+              <button class="faq__toggle" type="button" aria-expanded="false" aria-controls="faq-3">
+                <span class="faq__num">03</span> — Accessibility
+                <span class="faq__icon" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <div class="faq__panel" id="faq-3">
+              <div><p class="faq__answer">The house is a historic building and has no lift. Most rooms are reached by a wide staircase. If you have reduced mobility, write to us before booking and we will find the option that suits you best.</p></div>
+            </div>
+          </li>
+          <li class="faq__item">
+            <h3 class="faq__heading">
+              <button class="faq__toggle" type="button" aria-expanded="false" aria-controls="faq-4">
+                <span class="faq__num">04</span> — Check-in and check-out
+                <span class="faq__icon" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <div class="faq__panel" id="faq-4">
+              <div><p class="faq__answer">Your room is guaranteed from 3:00 pm. Check-out is by 11:00 am.</p></div>
+            </div>
+          </li>
+          <li class="faq__item">
+            <h3 class="faq__heading">
+              <button class="faq__toggle" type="button" aria-expanded="false" aria-controls="faq-5">
+                <span class="faq__num">05</span> — Cancellation
+                <span class="faq__icon" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <div class="faq__panel" id="faq-5">
+              <div><p class="faq__answer">Free of charge up to 5 days before arrival. Between 5 and 2 days before, one night is charged. With less than 2 days' notice, or if you do not show up, the full stay is charged. Non-Refundable rates are charged when the booking is confirmed and are not refundable.</p></div>
+            </div>
+          </li>
+          <li class="faq__item">
+            <h3 class="faq__heading">
+              <button class="faq__toggle" type="button" aria-expanded="false" aria-controls="faq-6">
+                <span class="faq__num">06</span> — Children
+                <span class="faq__icon" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <div class="faq__panel" id="faq-6">
+              <div><p class="faq__answer">Children are welcome from the age of 7.</p></div>
+            </div>
+          </li>
+          <li class="faq__item">
+            <h3 class="faq__heading">
+              <button class="faq__toggle" type="button" aria-expanded="false" aria-controls="faq-7">
+                <span class="faq__num">07</span> — Pets
+                <span class="faq__icon" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <div class="faq__panel" id="faq-7">
+              <div><p class="faq__answer">Not at the moment.</p></div>
+            </div>
+          </li>
+          <li class="faq__item">
+            <h3 class="faq__heading">
+              <button class="faq__toggle" type="button" aria-expanded="false" aria-controls="faq-8">
+                <span class="faq__num">08</span> — Smoking
+                <span class="faq__icon" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <div class="faq__panel" id="faq-8">
+              <div><p class="faq__answer">Viento 10 is a 100% smoke-free space.</p></div>
+            </div>
+          </li>
+          <li class="faq__item">
+            <h3 class="faq__heading">
+              <button class="faq__toggle" type="button" aria-expanded="false" aria-controls="faq-9">
+                <span class="faq__num">09</span> — Amenities
+                <span class="faq__icon" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <div class="faq__panel" id="faq-9">
+              <div><p class="faq__answer">In your room you will find Wi-Fi, air conditioning, bed linen and 100% cotton towels. An iron, bathrobes and slippers are available from the team whenever you wish. Every day we take care of cleaning your room.</p></div>
+            </div>
+          </li>
+          <li class="faq__item">
+            <h3 class="faq__heading">
+              <button class="faq__toggle" type="button" aria-expanded="false" aria-controls="faq-10">
+                <span class="faq__num">10</span> — Television
+                <span class="faq__icon" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <div class="faq__panel" id="faq-10">
+              <div><p class="faq__answer">We are removing the televisions from our rooms to leave space for silence, conversation and rest.</p></div>
+            </div>
+          </li>
+      </ul>
+    </section>
+
+    <!-- Despedida: pluma y frase caligráfica -->
+    <section class="farewell">
+      <img class="farewell__feather reveal" data-parallax="0.15" src="../assets/img/habitaciones/imagenes_recursos/img_pluma_habitaciones.jpg" alt="">
+      <p class="script-title farewell__script reveal" data-parallax="0.05">We look forward to<br>seeing you at Viento 10</p>
+    </section>
+
+    <!-- Más sobre Viento 10: franja de foto con enlaces a otras páginas -->
+    <section data-dark class="more">
+      <img class="more__bg" data-parallax="0.1" src="../assets/img/habitaciones/imagenes_recursos/img_luz_haitaciones.jpg" alt="Coloured light reflections on a white wall and a stone floor">
+      <div class="more__inner reveal">
+        <p class="eyebrow more__eyebrow">More about Viento 10</p>
+        <p class="more__text">Discover everyday life in <a href="vivir.html">Life at Viento 10</a>, the story of the house in<br class="br-desktop"> <a href="hotel.html">The Hotel</a> and your first steps through <a href="cordoba.html">the city in Córdoba</a>.</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ BARRA DE RESERVA (fija abajo: Home y Habitaciones) ============ -->
+  <div class="booking" id="booking">
+    <p class="booking__title">Book your stay</p>
+
+    <div class="booking__field">
+      <button class="booking__toggle" type="button" aria-expanded="false" aria-controls="bookingDates">
+        <span><b>Check-in:</b> <span data-booking="in"></span></span>
+        <span class="booking__dash">—</span>
+        <span><b>Check-out:</b> <span data-booking="out"></span></span>
+        <span class="booking__chevron" aria-hidden="true"></span>
+      </button>
+      <div class="booking__panel booking__calendar" id="bookingDates" hidden>
+        <div class="booking__month">
+          <button type="button" class="booking__nav" data-month="-1" aria-label="Previous month"></button>
+          <p data-booking="month"></p>
+          <button type="button" class="booking__nav booking__nav--next" data-month="1" aria-label="Next month"></button>
+        </div>
+        <div class="booking__days" data-booking="days"></div>
+      </div>
+    </div>
+
+    <div class="booking__field">
+      <button class="booking__toggle" type="button" aria-expanded="false" aria-controls="bookingGuests">
+        <span><b>Guests:</b> <span data-booking="guests"></span></span>
+        <span class="booking__chevron" aria-hidden="true"></span>
+      </button>
+      <div class="booking__panel booking__guests" id="bookingGuests" hidden>
+        <div class="booking__row">
+          <span>Adults</span>
+          <button type="button" class="booking__step" data-step="adults:-1" aria-label="Remove adult"><img src="../assets/img/home/Menu/btn_menos.svg" alt="" width="21" height="20"></button>
+          <output data-booking="adults">1</output>
+          <button type="button" class="booking__step" data-step="adults:1" aria-label="Add adult"><img src="../assets/img/home/Menu/btn_agregar.svg" alt="" width="21" height="20"></button>
+        </div>
+        <div class="booking__row">
+          <span>Children (7+)</span>
+          <button type="button" class="booking__step" data-step="kids:-1" aria-label="Remove child"><img src="../assets/img/home/Menu/btn_menos.svg" alt="" width="21" height="20"></button>
+          <output data-booking="kids">0</output>
+          <button type="button" class="booking__step" data-step="kids:1" aria-label="Add child"><img src="../assets/img/home/Menu/btn_agregar.svg" alt="" width="21" height="20"></button>
+        </div>
+      </div>
+    </div>
+
+    <a class="booking__cta" href="#">Check availability</a> <!-- pendiente: enlace del motor de reservas -->
+    <a class="booking__phone" href="tel:+34744655732" aria-label="Call the hotel">
+      <img src="../assets/img/home/Menu/telefono_reserva.svg" alt="" width="23" height="25">
+    </a>
+  </div>
+
+  <!-- ============ FOOTER ============ -->
+  <footer data-dark class="footer">
+    <div class="footer__claim reveal">
+      <img class="footer__logo" src="../assets/img/home/cordoba/logo_viento10.svg" alt="Viento 10" width="65" height="94">
+      <p class="footer__title">The journey begins as you step through the door.<br>Yours, at Viento 10.</p>
+      <a class="btn btn--outline footer__cta" href="https://direct-book.com/properties/viento10direct?locale=en&amp;items[0][adults]=1&amp;items[0][children]=0&amp;items[0][infants]=0&amp;currency=EUR&amp;trackPage=yes" target="_blank" rel="noopener">Book your stay</a>
+    </div>
+
+    <div class="footer__main">
+      <nav class="footer__col" aria-label="Footer menu">
+        <p class="footer__label">Menu</p>
+        <ul class="footer__menu">
+          <li><a href="hotel.html">The Hotel</a></li>
+          <li><a href="habitaciones.html">Rooms</a></li>
+          <li><a href="vivir.html">Life at Viento 10</a></li>
+          <li><a href="cordoba.html">About Córdoba</a></li>
+          <li><a href="../blog.html">Blog</a></li>
+          <li><a href="contacto.html">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="footer__col" id="contacto">
+        <p class="footer__label">Address</p>
+        <address class="footer__address">
+          <p>Calle Ronquillo Briceño, 10<br>Formerly “Calle del Viento”<br>14002, Córdoba (Spain)</p>
+          <p><a href="mailto:cordoba@hotelviento10.es">cordoba@hotelviento10.es</a><br><a href="tel:+34744655732">+34 744 655 732</a></p>
+        </address>
+      </div>
+
+      <ul class="footer__social">
+        <li><a href="https://api.whatsapp.com/send/?phone=34744655732&amp;text=Hi%21+I%27d+like+to+ask+about...&amp;type=phone_number&amp;app_absent=0" target="_blank" rel="noopener" aria-label="WhatsApp"><img src="../assets/img/home/cordoba/img_whatsapp.svg" alt="" width="50" height="50"></a></li>
+        <li><a href="https://www.instagram.com/viento10hotel/" target="_blank" rel="noopener" aria-label="Instagram"><img src="../assets/img/home/cordoba/img_instagram.svg" alt="" width="50" height="50"></a></li>
+        <li><a href="https://www.facebook.com/hotelviento10cordoba/" target="_blank" rel="noopener" aria-label="Facebook"><img src="../assets/img/home/cordoba/img_facebook.svg" alt="" width="50" height="50"></a></li>
+      </ul>
+    </div>
+
+    <div class="footer__bottom">
+      <p class="footer__michelin"><img src="../assets/img/home/cordoba/img_michelin.png" alt="Michelin Guide badge" width="54" height="60">Hotel recommended<br>by the Michelin Guide</p>
+      <ul class="footer__legal">
+        <li><a href="legal.html#aviso-legal">Legal notice</a></li>
+        <li><a href="legal.html#privacidad">Privacy</a></li>
+        <li><a href="legal.html#cookies">Cookies</a></li>
+      </ul>
+      <p class="footer__copy">© 2026 Hotel Viento 10</p>
+    </div>
+  </footer>
+
+  <!-- Galería de cada habitación: se rellena desde el botón "Ver galería" (data-gallery) -->
+  <dialog class="gallery" id="gallery" tabindex="-1" aria-label="Room gallery">
+    <button class="gallery__close" type="button" data-close>Close</button>
+    <header class="gallery__head">
+      <h2 class="gallery__name"></h2>
+      <p class="gallery__details"></p>
+    </header>
+    <div class="gallery__stage">
+      <img class="gallery__img" src="" alt="">
+    </div>
+    <div class="gallery__thumbs"></div>
+    <div class="gallery__nav">
+      <button class="gallery__arrow" type="button" data-dir="-1" aria-label="Previous photo">
+        <svg viewBox="0 0 8 14" aria-hidden="true"><path d="M7 1 1 7l6 6" fill="none" stroke="currentColor"/></svg>
+      </button>
+      <button class="gallery__arrow" type="button" data-dir="1" aria-label="Next photo">
+        <svg viewBox="0 0 8 14" aria-hidden="true"><path d="m1 1 6 6-6 6" fill="none" stroke="currentColor"/></svg>
+      </button>
+    </div>
+  </dialog>
+
+  <script src="../js/main.js?v=2026-12-04a"></script>
+</body>
+</html>
