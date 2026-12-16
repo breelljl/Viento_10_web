@@ -7,10 +7,10 @@
 @font-face { font-family: "Canela"; src: url("../assets/font/canela/Canela-Light.otf") format("opentype"); font-weight: 300; font-display: swap; }
 @font-face { font-family: "Canela"; src: url("../assets/font/canela/Canela-LightItalic.otf") format("opentype"); font-weight: 300; font-style: italic; font-display: swap; }
 @font-face { font-family: "Canela"; src: url("../assets/font/canela/Canela-Regular.otf") format("opentype"); font-weight: 400; font-display: swap; }
-@font-face { font-family: "Gotham Pro"; src: url("../assets/font/gotham_pro/GothamPro.woff2") format("woff2"); font-weight: 400; font-display: swap; }
-@font-face { font-family: "Gotham Pro"; src: url("../assets/font/gotham_pro/GothamPro-Medium.woff2") format("woff2"); font-weight: 500; font-display: swap; }
-@font-face { font-family: "Gotham Pro"; src: url("../assets/font/gotham_pro/GothamPro-Bold.woff2") format("woff2"); font-weight: 700; font-display: swap; }
-@font-face { font-family: "Bon Vivant"; src: url("../assets/font/bont_vivant/bon-vivant-regular.ttf") format("truetype"); font-display: swap; }
+@font-face { font-family: "Montserrat"; src: url("../assets/font/montserrat/Montserrat-Regular.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Montserrat"; src: url("../assets/font/montserrat/Montserrat-Medium.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "Montserrat"; src: url("../assets/font/montserrat/Montserrat-Bold.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Bon Vivant"; src: url("../assets/font/Bonvivant/BonVivant-Regular.otf") format("opentype"); font-display: swap; }
 
 :root {
   /* ---------- Sobre Córdoba · carrusel «Del blog» ---------- */
@@ -36,7 +36,6 @@
   /* Color */
   --c-olive-dark: #404219;   /* el más oscuro: texto principal, botón Reservar, menú, carga y galería */
   --c-green-800:  #545621;   /* green-800 (Figma): footer, botones, enlaces, script */
-  --c-cream:      #f5f5ed;   /* fondo testimonios */
   --c-white:      #ffffff;
   --c-bg:         #fdfdf6;   /* fondo general de páginas, secciones y cajas (sustituye a blanco y crema) */
   --c-line:       rgba(64, 66, 25, .25);
@@ -50,7 +49,7 @@
 
   /* Tipografía */
   --f-serif:  "Canela", Georgia, serif;
-  --f-sans:   "Gotham Pro", "Helvetica Neue", Arial, sans-serif;
+  --f-sans:   "Montserrat", "Helvetica Neue", Arial, sans-serif;
   --f-script: "Bon Vivant", "Brush Script MT", cursive;
 
   --fs-display: clamp(2.4rem, 5.6vw, 4rem);     /* Bienvenidos (script) */
@@ -98,7 +97,7 @@
   --ease-names: cubic-bezier(.65, 0, .35, 1);   /* arranque y llegada suaves */
   --fs-h1: 2.5rem;           /* 40px · titulares grandes de sección (escritorio): «Un hotel en el centro histórico…», «La habitación es solo el principio…», opiniones, Córdoba, «Lo esencial…», intros de página y «Más sobre Viento 10». En tableta: --fs-statement-tablet */
   --fs-room-name: 2.5rem;    /* 40px · nombre de la habitación (Canela) */
-  --fs-room-details: 1rem;   /* 16px · capacidad y cama (Gotham) */
+  --fs-room-details: 1rem;   /* 16px · capacidad y cama (Montserrat) */
 
   /* Listado de habitaciones (página Habitaciones) */
   --more-brightness: 0.8;      /* foto de "Más sobre Viento 10": 1 = original · 0.8 = 20% más oscura */
