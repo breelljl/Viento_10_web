@@ -1101,3 +1101,65 @@ function arrowCursor(box, go) {
   window.addEventListener('load', placeNow);
   placeNow();
 })();
+
+// ---------- Aviso de cookies ----------
+// Aparece cuando la cortina de carga ya ha subido, nunca encima de ella.
+// La decisión se guarda en localStorage: quien ya ha elegido no vuelve a verlo.
+(function () {
+  const box = document.querySelector('.cookies');
+  if (!box) return;
+
+  const KEY = 'v10-cookies';
+  const read = () => { try { return localStorage.getItem(KEY); } catch (e) { return null; } };
+  const write = (v) => { try { localStorage.setItem(KEY, v); } catch (e) {} };
+  if (read()) return;                       // ya eligió: no se enseña
+
+  const root = document.documentElement;
+  const en = root.lang === 'en';            // los textos que cambian al vuelo, en los dos idiomas
+  const panel = box.querySelector('.cookies__panel');
+  const settings = box.querySelector('[data-cookies="settings"]');
+  const accept = box.querySelector('[data-cookies="accept"]');
+  const fade = parseFloat(getComputedStyle(root).getPropertyValue('--cookie-fade')) * 1000 || 800;
+
+  function show() {
+    box.hidden = false;
+    requestAnimationFrame(() => box.classList.add('is-visible'));
+  }
+  // Espera a que la cortina de carga haya subido (html pierde .is-loading)
+  if (root.classList.contains('is-loading')) {
+    const watch = new MutationObserver(() => {
+      if (!root.classList.contains('is-loading')) { watch.disconnect(); setTimeout(show, 600); }
+    });
+    watch.observe(root, { attributes: true, attributeFilter: ['class'] });
+  } else {
+    setTimeout(show, 600);
+  }
+
+  // «Configurar» despliega las opciones; el botón verde pasa a guardar lo marcado
+  settings.addEventListener('click', () => {
+    const open = panel.hidden;
+    panel.hidden = !open;
+    settings.setAttribute('aria-expanded', String(open));
+    settings.textContent = open
+      ? (en ? 'Hide options' : 'Ocultar opciones')
+      : (en ? 'Settings' : 'Configurar');
+    accept.textContent = open
+      ? (en ? 'Save' : 'Guardar')
+      : (en ? 'Accept' : 'Aceptar');
+  });
+
+  function close(choice) {
+    write(choice);
+    box.classList.remove('is-visible');
+    setTimeout(() => { box.hidden = true; }, fade);
+  }
+
+  box.querySelector('[data-cookies="reject"]').addEventListener('click', () => close('necesarias'));
+  accept.addEventListener('click', () => {
+    // Con el panel abierto vale lo marcado; cerrado, se aceptan todas
+    const on = panel.hidden
+      ? true
+      : box.querySelector('[data-cookies-option="medicion"]').checked;
+    close(on ? 'todas' : 'necesarias');
+  });
+})();

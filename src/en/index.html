@@ -343,6 +343,30 @@
     </div>
   </footer>
 
+  <!-- ============ AVISO DE COOKIES ============ -->
+  <aside class="cookies" id="cookies" role="dialog" aria-labelledby="cookiesTitle" hidden>
+    <h2 class="cookies__title" id="cookiesTitle">We use cookies</h2>
+    <p class="cookies__text">The necessary ones keep the site working. The measurement ones tell us which pages are visited, anonymously, and are only switched on if you accept them. You can change your mind whenever you like in the <a href="legal.html#cookies">cookie policy</a>.</p>
+
+    <div class="cookies__panel" id="cookiesPanel" hidden>
+      <label class="cookies__option">
+        <input type="checkbox" checked disabled>
+        <span><b>Necessary.</b> They remember your language and your choice about these cookies. The site does not work without them, so they cannot be switched off.</span>
+      </label>
+      <label class="cookies__option">
+        <input type="checkbox" data-cookies-option="medicion">
+        <span><b>Measurement.</b> They tell us how many people come in and what they look at, without knowing who they are.</span>
+      </label>
+    </div>
+
+    <div class="cookies__actions">
+      <button class="btn btn--light" type="button" data-cookies="accept">Accept</button>
+      <button class="btn btn--outline" type="button" data-cookies="reject">Reject</button>
+    </div>
+
+    <p class="cookies__more"><button class="btn btn--outline" type="button" data-cookies="settings" aria-expanded="false" aria-controls="cookiesPanel">Settings</button></p>
+  </aside>
+
   <script src="../js/main.js?v=2026-12-04c"></script>
 </body>
 </html>
