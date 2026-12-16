@@ -26,7 +26,7 @@ src/
 ├── css/tokens.css     Todas las medidas, colores, tipos y tiempos como variables (comentadas)
 ├── css/style.css      Estilos, por secciones; al final, bloques de tableta y portátil
 ├── js/main.js         Todo el comportamiento, en bloques independientes (IIFE) por componente
-└── assets/            Fuentes (Canela, Gotham Pro, Bon Vivant) e imágenes por página
+└── assets/            Fuentes (Canela, Montserrat, Bon Vivant) e imágenes por página
 docs/adaptacion-portatiles.md   Cómo se adapta el diseño a pantallas bajas (portátiles)
 ```
 

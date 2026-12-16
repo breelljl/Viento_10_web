@@ -603,6 +603,7 @@ function arrowCursor(box, go) {
   const thumbs = dialog.querySelector('.gallery__thumbs');
   const FADE = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--gallery-fade')) * 1000 || 500;
   let photos = [];
+  let alts = [];        // textos alternativos de cada foto (data-gallery-alt, separados por |)
   let current = 0;
 
   function show(index, animate) {
@@ -610,9 +611,9 @@ function arrowCursor(box, go) {
     [...thumbs.children].forEach((t, i) => t.setAttribute('aria-current', i === current));
     thumbs.children[current].scrollIntoView({ block: 'nearest', inline: 'center' });
     const swap = () => {
-      img.alt = document.documentElement.lang === 'en'
+      img.alt = alts[current] || (document.documentElement.lang === 'en'
         ? `${name.textContent}, photo ${current + 1} of ${photos.length}`
-        : `${name.textContent}, foto ${current + 1} de ${photos.length}`;
+        : `${name.textContent}, foto ${current + 1} de ${photos.length}`);
       img.onload = img.onerror = () => {
         // iPad (Safari y Chrome): al pasar de una foto horizontal a una vertical, el navegador
         // no borraba la zona que deja libre y la foto anterior se quedaba "pegada" a los lados.
@@ -632,6 +633,7 @@ function arrowCursor(box, go) {
   function open(btn) {
     const card = btn.closest('.room-card');
     photos = btn.dataset.gallery.split(',');
+    alts = (btn.dataset.galleryAlt || '').split('|');
     name.textContent = card.querySelector('.room-card__name').textContent;
     details.innerHTML = card.querySelector('.room-card__details').innerHTML;
     thumbs.innerHTML = '';
