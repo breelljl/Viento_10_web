@@ -2757,3 +2757,89 @@ sup { font-size: .65em; line-height: 0; vertical-align: .55em; }
   .article__body, .article__hero { max-width: none; padding-left: var(--text-side-tablet); padding-right: var(--text-side-tablet); }
   .article__body p { font-size: var(--fs-body-tablet); }
 }
+
+/* ==========================================================
+   AVISO DE COOKIES
+   Tarjeta centrada en la pantalla, igual en escritorio y en móvil.
+   Medidas, tiempos y sombra en tokens.css (--cookie-*).
+   ========================================================== */
+.cookies {
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  z-index: 17;                     /* por debajo de la barra de reserva (18) y del menú (19) */
+  width: min(var(--cookie-width), calc(100vw - 2 * var(--cookie-gap)));
+  max-height: calc(100svh - 2 * var(--cookie-gap));
+  overflow-y: auto;                /* si el texto crece o se abren las opciones, se desplaza por dentro */
+  padding: var(--cookie-pad);
+  border-radius: var(--radius);
+  background: var(--c-bg);
+  color: var(--c-olive-dark);
+  box-shadow: var(--cookie-shadow);
+  opacity: 0;
+  translate: -50% calc(-50% + var(--cookie-rise));
+  transition: opacity var(--cookie-fade) var(--ease), translate var(--cookie-fade) var(--ease);
+}
+.cookies[hidden] { display: none; }
+.cookies.is-visible { opacity: 1; translate: -50% -50%; }   /* entra subiendo con un fundido largo */
+
+.cookies__title {
+  margin: 0 0 12px;
+  font-family: var(--f-serif);     /* Canela, como los ladillos de la web */
+  font-weight: 300;
+  font-size: var(--fs-ladillo);
+  line-height: 1.2;
+}
+.cookies__text {
+  margin: 0;
+  font-family: var(--f-sans);
+  font-size: var(--fs-caption);    /* 14px */
+  line-height: var(--lh-body);
+}
+.cookies__text a {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  transition: opacity .4s var(--ease);
+}
+.cookies__text a:hover { opacity: .7; }
+
+/* Rechazar y Aceptar: mismo tamaño y mismo peso visual, como pide la AEPD.
+   El tamaño de letra se iguala a mano: .btn va a 12,8px y .btn--outline a 12px */
+.cookies__actions { display: flex; gap: 10px; margin-top: 24px; }
+.cookies__actions .btn { flex: 1 1 0; width: auto; height: 46px; padding: 0 12px; font-size: .75rem; }
+
+/* «Configurar»: el mismo botón que los otros dos, en su propia línea */
+.cookies__more { margin: 10px 0 0; }
+.cookies__more .btn { width: 100%; height: 46px; padding: 0 12px; font-size: .75rem; }
+
+/* Panel de opciones, plegado hasta que se pulsa «Configurar» */
+.cookies__panel {
+  display: grid;
+  gap: 14px;
+  margin-top: 20px;
+  padding-top: 20px;
+  border-top: 1px solid var(--c-line);
+}
+.cookies__panel[hidden] { display: none; }
+.cookies__option {
+  display: grid;
+  grid-template-columns: 18px 1fr;
+  gap: 12px;
+  font-family: var(--f-sans);
+  font-size: var(--fs-caption);
+  line-height: var(--lh-body);
+}
+.cookies__option input { width: 18px; height: 18px; margin: 3px 0 0; accent-color: var(--c-olive-dark); }
+.cookies__option input:disabled { opacity: .45; }
+.cookies__option b { font-weight: 700; }
+
+@media (max-width: 767px) {
+  .cookies { padding: 22px; }
+  .cookies__actions { flex-wrap: wrap; }       /* en pantallas estrechas, un botón por línea */
+  .cookies__actions .btn { flex: 1 1 100%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --cookie-rise: 0px; }                /* sin desplazamiento: solo aparece */
+  .cookies { transition-duration: .01ms; }
+}

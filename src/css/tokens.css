@@ -181,6 +181,14 @@
   --hero-fade: 3s;   /* duración del fundido entre fotos */
   --hero-zoom: 1.05;   /* zoom final de cada foto (1.08 = 8% más grande) */
   --hero-zoom-time: 15s; /* duración del zoom: conviene que sea algo más que --hero-time + --hero-fade */
+
+  /* ---------- Aviso de cookies ---------- */
+  --cookie-width:  420px;   /* ancho de la tarjeta en escritorio */
+  --cookie-gap:    24px;    /* separación a los bordes de la pantalla */
+  --cookie-pad:    28px;    /* margen interior de la tarjeta */
+  --cookie-fade:   .8s;     /* fundido de entrada y de salida */
+  --cookie-rise:   16px;    /* lo que sube al aparecer */
+  --cookie-shadow: 0 18px 40px rgba(64, 66, 25, .18);
 }
 
 @media (min-width: 768px) and (max-width: 1199px) {
