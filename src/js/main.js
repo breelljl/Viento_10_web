@@ -45,7 +45,7 @@
 
   // Cambio de idioma: lleva a la misma página en el otro idioma.
   // Las páginas en inglés viven en /en/. Mientras una página no tenga versión inglesa, se abre la Home en inglés.
-  const PAGES = { 'index.html': 'index.html', 'contacto.html': 'contacto.html', 'legal.html': 'legal.html', 'habitaciones.html': 'habitaciones.html', 'hotel.html': 'hotel.html', 'vivir.html': 'vivir.html', 'cordoba.html': 'cordoba.html' };   // español → inglés (se amplía al traducir cada página)
+  const PAGES = { 'index.html': 'index.html', 'contacto.html': 'contacto.html', 'legal.html': 'legal.html', 'habitaciones.html': 'habitaciones.html', 'blog.html': 'blog.html', 'hotel.html': 'hotel.html', 'vivir.html': 'vivir.html', 'cordoba.html': 'cordoba.html' };   // español → inglés (se amplía al traducir cada página)
   const goTo = (code) => {
     const inEn = /\/en\//.test(location.pathname);
     const file = location.pathname.split('/').pop() || 'index.html';
