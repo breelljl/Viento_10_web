@@ -631,11 +631,11 @@ function arrowCursor(box, go) {
   }
 
   function open(btn) {
-    const card = btn.closest('.room-card');
+    const card = btn.closest('.room-card');   // en el listado; en la página de una habitación el botón lleva los textos encima
     photos = btn.dataset.gallery.split(',');
     alts = (btn.dataset.galleryAlt || '').split('|');
-    name.textContent = card.querySelector('.room-card__name').textContent;
-    details.innerHTML = card.querySelector('.room-card__details').innerHTML;
+    name.textContent = btn.dataset.galleryName || card.querySelector('.room-card__name').textContent;
+    details.innerHTML = btn.dataset.galleryDetails || card.querySelector('.room-card__details').innerHTML;
     thumbs.innerHTML = '';
     photos.forEach((src, i) => {
       const t = document.createElement('button');

@@ -107,6 +107,17 @@
   --faq-time: .6s;             /* apertura y cierre de las preguntas frecuentes */
   --room-max: 1125px;          /* ancho máximo de cada habitación (foto 1125px en Figma) */
   --room-card-brightness: 0.6; /* fotos de portada: 1 = original · 0.6 = 40% más oscura (igual que el hero) */
+
+  /* Página de una habitación */
+  --room-hero-details-gap: 12px;       /* sobre la foto: del nombre de la habitación a su línea de datos (el mismo que en el pase de la Home) */
+  --room-detail-pad: 12.5rem;          /* 200px · espacio arriba y abajo de la ficha (igual que --page-intro) */
+  --room-detail-pad-mobile: 100px;     /* ídem en móvil */
+  --room-detail-max: 880px;            /* ancho de la columna de texto, el mismo que los textos destacados en Canela (.statement) */
+  --room-detail-crumb-gap: 1.25rem;    /* 20px · de «Habitaciones» a la descripción */
+  --room-detail-actions-top: 3.75rem;  /* 60px · de la descripción a «Ver galería» */
+  --room-detail-actions-gap: 2.5rem;   /* 40px · entre «Ver galería» y cualquier otro enlace que lo acompañe */
+  --room-rule-gap: 6.25rem;            /* 100px · espacio a cada lado de la línea que separa la ficha de la información adicional */
+  --room-rule-gap-mobile: 60px;        /* ídem en móvil */
   /* El Hotel · La calle del Viento · móvil */
   --street-m-width: 78%;   /* ancho de cada foto (la 1.ª y la 3.ª a la izquierda, la 2.ª a la derecha) */
   /* Galería de habitaciones · tableta en vertical */
