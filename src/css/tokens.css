@@ -3,14 +3,14 @@
    Colores muestreados del diseño de Figma (home-desktop.png)
    ========================================================== */
 
-@font-face { font-family: "Canela"; src: url("../assets/font/canela/Canela-Thin.otf") format("opentype"); font-weight: 100; font-display: swap; }
-@font-face { font-family: "Canela"; src: url("../assets/font/canela/Canela-Light.otf") format("opentype"); font-weight: 300; font-display: swap; }
-@font-face { font-family: "Canela"; src: url("../assets/font/canela/Canela-LightItalic.otf") format("opentype"); font-weight: 300; font-style: italic; font-display: swap; }
-@font-face { font-family: "Canela"; src: url("../assets/font/canela/Canela-Regular.otf") format("opentype"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Brisa"; src: url("../assets/font/brisa/Brisa-Thin.woff2") format("woff2"); font-weight: 100; font-display: swap; }
+@font-face { font-family: "Brisa"; src: url("../assets/font/brisa/Brisa-Light.woff2") format("woff2"); font-weight: 300; font-display: swap; }
+@font-face { font-family: "Brisa"; src: url("../assets/font/brisa/Brisa-LightItalic.woff2") format("woff2"); font-weight: 300; font-style: italic; font-display: swap; }
+@font-face { font-family: "Brisa"; src: url("../assets/font/brisa/Brisa-Regular.woff2") format("woff2"); font-weight: 400; font-display: swap; }
 @font-face { font-family: "Montserrat"; src: url("../assets/font/montserrat/Montserrat-Regular.woff2") format("woff2"); font-weight: 400; font-display: swap; }
 @font-face { font-family: "Montserrat"; src: url("../assets/font/montserrat/Montserrat-Medium.woff2") format("woff2"); font-weight: 500; font-display: swap; }
 @font-face { font-family: "Montserrat"; src: url("../assets/font/montserrat/Montserrat-Bold.woff2") format("woff2"); font-weight: 700; font-display: swap; }
-@font-face { font-family: "Bon Vivant"; src: url("../assets/font/Bonvivant/BonVivant-Regular.otf") format("opentype"); font-display: swap; }
+@font-face { font-family: "Bon Vivant"; src: url("../assets/font/Bonvivant/BonVivant-Regular.woff2") format("woff2"); font-weight: 400; font-display: swap; }
 
 :root {
   /* ---------- Sobre Córdoba · carrusel «Del blog» ---------- */
@@ -48,7 +48,7 @@
   --c-ph:         #e8e6da;   /* fondo de imágenes pendientes */
 
   /* Tipografía */
-  --f-serif:  "Canela", Georgia, serif;
+  --f-serif:  "Brisa", Georgia, serif;
   --f-sans:   "Montserrat", "Helvetica Neue", Arial, sans-serif;
   --f-script: "Bon Vivant", "Brush Script MT", cursive;
 
@@ -96,7 +96,7 @@
   --rooms-text-move: 2.2s;     /* deslizamiento de la cinta de nombres */
   --ease-names: cubic-bezier(.65, 0, .35, 1);   /* arranque y llegada suaves */
   --fs-h1: 2.5rem;           /* 40px · titulares grandes de sección (escritorio): «Un hotel en el centro histórico…», «La habitación es solo el principio…», opiniones, Córdoba, «Lo esencial…», intros de página y «Más sobre Viento 10». En tableta: --fs-statement-tablet */
-  --fs-room-name: 2.5rem;    /* 40px · nombre de la habitación (Canela) */
+  --fs-room-name: 2.5rem;    /* 40px · nombre de la habitación (Brisa) */
   --fs-room-details: 1rem;   /* 16px · capacidad y cama (Montserrat) */
 
   /* Listado de habitaciones (página Habitaciones) */
@@ -107,6 +107,17 @@
   --faq-time: .6s;             /* apertura y cierre de las preguntas frecuentes */
   --room-max: 1125px;          /* ancho máximo de cada habitación (foto 1125px en Figma) */
   --room-card-brightness: 0.6; /* fotos de portada: 1 = original · 0.6 = 40% más oscura (igual que el hero) */
+
+  /* Página de una habitación */
+  --room-hero-details-gap: 12px;       /* sobre la foto: del nombre de la habitación a su línea de datos (el mismo que en el pase de la Home) */
+  --room-detail-pad: 12.5rem;          /* 200px · espacio arriba y abajo de la ficha (igual que --page-intro) */
+  --room-detail-pad-mobile: 100px;     /* ídem en móvil */
+  --room-detail-max: 880px;            /* ancho de la columna de texto, el mismo que los textos destacados en Brisa (.statement) */
+  --room-detail-crumb-gap: 1.25rem;    /* 20px · de «Habitaciones» a la descripción */
+  --room-detail-actions-top: 3.75rem;  /* 60px · de la descripción a «Ver galería» */
+  --room-detail-actions-gap: 2.5rem;   /* 40px · entre «Ver galería» y cualquier otro enlace que lo acompañe */
+  --room-rule-gap: 6.25rem;            /* 100px · espacio a cada lado de la línea que separa la ficha de la información adicional */
+  --room-rule-gap-mobile: 60px;        /* ídem en móvil */
   /* El Hotel · La calle del Viento · móvil */
   --street-m-width: 78%;   /* ancho de cada foto (la 1.ª y la 3.ª a la izquierda, la 2.ª a la derecha) */
   /* Galería de habitaciones · tableta en vertical */
@@ -181,6 +192,16 @@
   --hero-fade: 3s;   /* duración del fundido entre fotos */
   --hero-zoom: 1.05;   /* zoom final de cada foto (1.08 = 8% más grande) */
   --hero-zoom-time: 15s; /* duración del zoom: conviene que sea algo más que --hero-time + --hero-fade */
+
+  /* ---------- Página 404 ---------- */
+  --notfound-pad: 12.5rem;         /* 200px · espacio arriba y abajo de la columna (como la entrada de las demás páginas) */
+  --notfound-pad-mobile: 100px;    /* ídem en móvil */
+  --notfound-feather: 240px;       /* ancho de la pluma (el mismo que en la despedida de Habitaciones) */
+  --notfound-feather-gap: 40px;    /* de la pluma a «Error 404» */
+  --notfound-max: 760px;           /* ancho máximo del titular */
+  --notfound-text-max: 560px;      /* ancho máximo del párrafo */
+  --notfound-text-gap: 24px;       /* del titular al párrafo */
+  --notfound-link-gap: 60px;       /* del párrafo a «Volver al inicio» */
 
   /* ---------- Aviso de cookies ---------- */
   --cookie-width:  420px;   /* ancho de la tarjeta en escritorio */

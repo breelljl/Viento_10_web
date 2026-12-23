@@ -461,7 +461,7 @@ Solo los textos que no coinciden. En los cambios de redacción se marca **docume
 
 > **Decidido (20/12/2026): la página se queda como está.** El inglés publicado es otra traducción, no una variante de la del documento: la web traduce los nombres propios (Holy Week, Mosque-Cathedral, the Jewish Quarter, oxtail) y el documento los conserva en español con glosa entre paréntesis. No se aplica ningún cambio de esta sección.
 >
-> Única salvedad pendiente, al margen de la decisión: la Fiesta de los Patios es Patrimonio Cultural Inmaterial, no Patrimonio Mundial. La web acierta en inglés («Intangible Cultural Heritage of Humanity») y el documento falla («World Heritage»); el español de la web se queda corto con «Patrimonio de la Humanidad».
+> Aviso, al margen de la decisión: la Fiesta de los Patios es Patrimonio Cultural Inmaterial de la Humanidad, no Patrimonio Mundial. **La web acierta en los dos idiomas** («Patrimonio Cultural Inmaterial de la Humanidad por la UNESCO» y «listed by UNESCO as Intangible Cultural Heritage of Humanity»); **el error está en el documento**, también en los dos: «Patrimonio de la Humanidad por la UNESCO» se queda corto y «a UNESCO World Heritage tradition» la mete en la lista equivocada. No hay nada que corregir en la web.
 
 ### Metadatos (pestaña del navegador)
 
