@@ -2925,3 +2925,39 @@ sup { font-size: .65em; line-height: 0; vertical-align: .55em; }
   :root { --cookie-rise: 0px; }                /* sin desplazamiento: solo aparece */
   .cookies { transition-duration: .01ms; }
 }
+
+/* ==========================================================
+   PÁGINA 404
+   La pluma de la despedida, el aviso y la vuelta a la entrada,
+   en una columna centrada sobre el fondo crema
+   ========================================================== */
+.notfound {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: var(--notfound-pad) var(--gutter-sm);
+  text-align: center;
+}
+/* La pluma ya viene girada y sobre blanco: multiply hace desaparecer su fondo */
+.notfound__feather {
+  width: var(--notfound-feather);
+  height: auto;
+  margin-bottom: var(--notfound-feather-gap);
+  mix-blend-mode: multiply;
+}
+.notfound__title { max-width: var(--notfound-max); margin-top: 20px; }   /* 20px desde «Error 404», como en Contacto */
+.notfound__text {
+  max-width: var(--notfound-text-max);
+  margin: var(--notfound-text-gap) 0 0;
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: var(--c-olive-dark);
+  text-wrap: pretty;
+}
+.notfound__link { margin-top: var(--notfound-link-gap); }
+
+@media (max-width: 767px) {
+  .notfound { padding: var(--notfound-pad-mobile) var(--gutter-sm); }
+  .notfound__feather { width: var(--leaf-size-mobile); }   /* móvil: la pluma, del tamaño de la hoja */
+  .notfound__text { font-size: var(--fs-body-tablet); }
+}

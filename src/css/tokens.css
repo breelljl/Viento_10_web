@@ -193,6 +193,16 @@
   --hero-zoom: 1.05;   /* zoom final de cada foto (1.08 = 8% más grande) */
   --hero-zoom-time: 15s; /* duración del zoom: conviene que sea algo más que --hero-time + --hero-fade */
 
+  /* ---------- Página 404 ---------- */
+  --notfound-pad: 12.5rem;         /* 200px · espacio arriba y abajo de la columna (como la entrada de las demás páginas) */
+  --notfound-pad-mobile: 100px;    /* ídem en móvil */
+  --notfound-feather: 240px;       /* ancho de la pluma (el mismo que en la despedida de Habitaciones) */
+  --notfound-feather-gap: 40px;    /* de la pluma a «Error 404» */
+  --notfound-max: 760px;           /* ancho máximo del titular */
+  --notfound-text-max: 560px;      /* ancho máximo del párrafo */
+  --notfound-text-gap: 24px;       /* del titular al párrafo */
+  --notfound-link-gap: 60px;       /* del párrafo a «Volver al inicio» */
+
   /* ---------- Aviso de cookies ---------- */
   --cookie-width:  420px;   /* ancho de la tarjeta en escritorio */
   --cookie-gap:    24px;    /* separación a los bordes de la pantalla */
