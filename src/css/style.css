@@ -740,11 +740,11 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   translate: 0 0;                    /* sube a su sitio mientras aparece */
   transition: opacity var(--reviews-fade) ease var(--reviews-fade-delay), translate var(--reviews-fade) var(--ease) var(--reviews-fade-delay), visibility 0s;
 }
-/* Estilo Figma "Entradilla": Canela 32px · 130% · 0% de espaciado · green-800 */
+/* Estilo Figma "Entradilla": Brisa 32px · 130% · 0% de espaciado · green-800 */
 .testimonial__quote {
   margin: 0;
   font-family: var(--f-serif);
-  font-weight: 100;                /* Figma: 250 → Canela Thin */
+  font-weight: 100;                /* Figma: 250 → Brisa Thin */
   font-size: var(--fs-entradilla);
   line-height: 1.3;
   color: var(--c-green-800);  max-width: 1000px;   /* líneas no demasiado largas para leer bien */
@@ -960,7 +960,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   font-size: var(--fs-page-title);
   line-height: 1.1;
 }
-.hero__title em { font-style: italic; font-weight: 300; } /* Canela Light Italic */
+.hero__title em { font-style: italic; font-weight: 300; } /* Brisa Light Italic */
 @media (max-width: 767px) {
   .hero__title { padding: 0 var(--gutter-sm); }   /* tamaño: --fs-page-title (móvil) en tokens.css */
 }
@@ -1100,7 +1100,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 
 /* ---------- Página de una habitación · nombre y datos sobre la foto ----------
    Mismo estilo y misma distancia que el pase de habitaciones de la Home
-   (.rooms__names-track a y .rooms__details): Canela en mayúsculas y, a 12px, la línea de datos */
+   (.rooms__names-track a y .rooms__details): Brisa en mayúsculas y, a 12px, la línea de datos */
 .room-hero__head { padding: 0 var(--gutter-sm); }
 .room-hero__name {
   margin: 0;
@@ -1134,7 +1134,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   transition: opacity .4s var(--ease);
 }
 .room-detail__crumb a:hover { opacity: .7; }
-/* La descripción, en Canela como los textos destacados del resto de páginas (.statement__text) */
+/* La descripción, en Brisa como los textos destacados del resto de páginas (.statement__text) */
 .room-detail__text {
   margin: 0;
   font-family: var(--f-serif);
@@ -1553,7 +1553,7 @@ html:has(body.no-scroll) { overflow: hidden; } /* Safari: si no, la página de d
 .care__text .care__lead {
   margin-bottom: 40px;
   font-family: var(--f-serif);
-  font-weight: 100;                           /* Figma: 250 → Canela Thin (no hay peso 250) */
+  font-weight: 100;                           /* Figma: 250 → Brisa Thin (no hay peso 250) */
   font-size: var(--fs-entradilla);            /* 28px */
   line-height: 1.3;                           /* 130% */
   color: var(--c-green-800);
@@ -1616,7 +1616,7 @@ html:has(body.no-scroll) { overflow: hidden; } /* Safari: si no, la página de d
 }
 
 /* ---------- Página El hotel · El flechazo (Gerardo Holgado) ----------
-   Figma 1440: retrato de 240×300 centrado, frase en Canela Light 32px y botón "+" con etiqueta */
+   Figma 1440: retrato de 240×300 centrado, frase en Brisa Light 32px y botón "+" con etiqueta */
 .founder {
   display: flex;
   flex-direction: column;
@@ -1637,7 +1637,7 @@ html:has(body.no-scroll) { overflow: hidden; } /* Safari: si no, la página de d
   text-wrap: balance;                         /* líneas de largo parecido */
   margin: 30px 0 0;
   font-family: var(--f-serif);
-  font-weight: 100;                           /* Figma: 250 → Canela Thin (no hay peso 250) */
+  font-weight: 100;                           /* Figma: 250 → Brisa Thin (no hay peso 250) */
   font-size: var(--fs-entradilla);            /* 28px */
   line-height: 1.3;                           /* 130% */
   color: var(--c-green-800);
@@ -2400,7 +2400,7 @@ html.is-loading body { background: transparent; }
   margin: 0 0 0 calc(4.4 * var(--u) + var(--page-side));                        /* 63px a 1440 */
   width: calc(18.2 * var(--u));                              /* 262px a 1440: las fechas empiezan a 325px */
   min-width: 175px;
-  font-weight: 700;                           /* mismo texto que los enlaces subrayados (.link-arrow), sin línea */
+  font-weight: 500;                           /* Montserrat Medium, el peso de los antetítulos (.eyebrow) */
   font-size: var(--fs-meta);
   letter-spacing: .05em;
   text-transform: uppercase;
@@ -2817,7 +2817,7 @@ sup { font-size: .65em; line-height: 0; vertical-align: .55em; }
 .article__body { max-width: 665px; margin: 80px auto 0; padding: 0 var(--edge); box-sizing: content-box; }   /* columna de lectura, como Legal */
 .article__body p { margin: 0; font-size: 1rem; line-height: var(--lh-body); text-wrap: pretty; }
 .article__body p + p, .article__body * + p { margin-top: 24px; }
-.article__subtitle { margin: 80px 0 0; font-family: var(--f-serif); font-weight: 400; font-size: var(--fs-ladillo); line-height: 1.2; text-transform: uppercase; color: var(--c-olive-dark); }   /* como los ladillos de la web (.care__title): Canela en mayúsculas */
+.article__subtitle { margin: 80px 0 0; font-family: var(--f-serif); font-weight: 400; font-size: var(--fs-ladillo); line-height: 1.2; text-transform: uppercase; color: var(--c-olive-dark); }   /* como los ladillos de la web (.care__title): Brisa en mayúsculas */
 .article__subtitle + * { margin-top: 24px !important; }
 .article__quote { margin: 40px 0; font-family: var(--f-serif); font-weight: 300; font-size: var(--fs-entradilla); line-height: 1.3; color: var(--c-olive-dark); }
 .article__pair { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: start; }
@@ -2867,7 +2867,7 @@ sup { font-size: .65em; line-height: 0; vertical-align: .55em; }
 
 .cookies__title {
   margin: 0 0 12px;
-  font-family: var(--f-serif);     /* Canela, como los ladillos de la web */
+  font-family: var(--f-serif);     /* Brisa, como los ladillos de la web */
   font-weight: 300;
   font-size: var(--fs-ladillo);
   line-height: 1.2;

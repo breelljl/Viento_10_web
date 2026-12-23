@@ -596,6 +596,7 @@ function arrowCursor(box, go) {
   const buttons = document.querySelectorAll('[data-gallery]');
   if (!dialog || !buttons.length) return;
 
+  const PHOTO = document.documentElement.lang === 'en' ? 'Photo' : 'Foto';   // etiqueta de cada miniatura, para lectores de pantalla
   const img = dialog.querySelector('.gallery__img');
   const stage = dialog.querySelector('.gallery__stage');
   const name = dialog.querySelector('.gallery__name');
@@ -640,7 +641,7 @@ function arrowCursor(box, go) {
     photos.forEach((src, i) => {
       const t = document.createElement('button');
       t.type = 'button';
-      t.setAttribute('aria-label', `Foto ${i + 1}`);
+      t.setAttribute('aria-label', `${PHOTO} ${i + 1}`);
       t.innerHTML = `<img src="${src}" alt="" loading="lazy">`;
       t.addEventListener('click', () => i !== current && show(i, true));
       thumbs.appendChild(t);
@@ -724,6 +725,9 @@ function arrowCursor(box, go) {
   const btn = document.querySelector('.menu-toggle');
   const menu = document.getElementById('menu');
   if (!btn || !menu) return;
+  // Las dos etiquetas del botón, en el idioma de la página (igual que el calendario de la barra de reserva)
+  const EN = document.documentElement.lang === 'en';
+  const LABEL = EN ? { open: 'Menu', close: 'Close' } : { open: 'Menú', close: 'Cerrar' };
   // Al cerrar, «menu-closing» dura lo que tarda la cortina en irse: mientras, el logo sigue en su versión clara
   const css = getComputedStyle(document.documentElement);
   const sec = (v) => parseFloat(v) * (v.trim().endsWith('ms') ? 1 : 1000);
@@ -745,7 +749,7 @@ function arrowCursor(box, go) {
     }
     document.body.classList.toggle('menu-open', open);
     btn.setAttribute('aria-expanded', open);
-    btn.textContent = open ? 'Cerrar' : 'Menú';
+    btn.textContent = open ? LABEL.close : LABEL.open;
     menu.setAttribute('aria-hidden', !open);
   };
   btn.addEventListener('click', () => setOpen(!document.body.classList.contains('menu-open')));
